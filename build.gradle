@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.5.7'    // Spring Boot 최신 안정버전 (맞게 기입)
+    id 'org.springframework.boot' version '3.5.7'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -10,7 +10,7 @@ description = 'JavaBack_Final'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)  // Java 21 지정
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -23,7 +23,16 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 
+    // 🔑 추가된 부분: Spring Security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // 🔑 추가된 부분: JWT 라이브러리
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+
     // MySQL Connector (runtime only, 최신 안정 버전)
+    // 기존에 8.1.0 버전도 사용하셨습니다. 최신 버전 8.3.0으로 유지합니다.
     runtimeOnly 'com.mysql:mysql-connector-j:8.3.0'
 
     // Lombok (컴파일 전용 + 어노테이션 프로세서)
@@ -35,6 +44,8 @@ dependencies {
 
     // 테스트용 의존성
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    // 🔑 추가된 부분: Security 테스트
+    testImplementation 'org.springframework.security:spring-security-test'
 }
 
 tasks.named('test') {
