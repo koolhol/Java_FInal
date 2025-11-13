@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    // 💡 Spring Boot 3.x 버전 사용
+    id 'org.springframework.boot' version '3.5.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = /com.erpsim.stock/ // 💡 그룹명은 메인 패키지 구조에 맞춰 수정하는 것을 권장합니다.
+version = '0.0.1-SNAPSHOT'
+description = 'JavaBack_Final'
+
+java {
+    toolchain {
+        // 💡 Java 21 사용 명시
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot Web & JPA (핵심)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // MySQL Connector (Spring Boot 3.x 호환 버전 명시)
+    runtimeOnly 'com.mysql:mysql-connector-j:8.1.0'
+
+    // Lombok (버전 명시)
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+    // 개발용 Hot Reload
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // 테스트
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
