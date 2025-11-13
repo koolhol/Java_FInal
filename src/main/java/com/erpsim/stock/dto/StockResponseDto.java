@@ -1,6 +1,6 @@
 package com.erpsim.stock.dto;
 
-import main.java.com.erpsim.stock.domain.Stock;
+import com.erpsim.stock.domain.Stock;
 import lombok.Builder;
 import lombok.Getter;
 

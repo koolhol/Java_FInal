@@ -1,6 +1,6 @@
 package com.erpsim.stock.repository;
 
-import main.java.com.erpsim.stock.domain.Stock;
+import com.erpsim.stock.domain.Stock;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

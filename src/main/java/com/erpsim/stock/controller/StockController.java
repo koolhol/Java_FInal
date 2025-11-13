@@ -1,8 +1,8 @@
 package com.erpsim.stock.controller;
 
-import main.java.com.erpsim.stock.domain.Stock;
-import main.java.com.erpsim.stock.dto.StockResponseDto;
-import main.java.com.erpsim.stock.dto.StockUpdateRequestDto;
+import com.erpsim.stock.domain.Stock;
+import com.erpsim.stock.dto.StockResponseDto;
+import com.erpsim.stock.dto.StockUpdateRequestDto;
 import com.erpsim.stock.service.StockService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
