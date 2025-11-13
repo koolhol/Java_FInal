@@ -1,0 +1,99 @@
+/* src/App.css */
+
+/* --- 전체 컨테이너 및 헤더 --- */
+.erp-container {
+  max-width: 1300px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.erp-header {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-align: center;
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.erp-header .icon {
+  margin-right: 10px;
+}
+
+/* --- 테이블 스타일 (StockListTable) --- */
+.table-wrapper {
+    overflow-x: auto; /* 테이블이 넘칠 경우 스크롤 허용 */
+}
+
+.erp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.erp-table th, .erp-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.erp-table th {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.erp-table tbody tr:hover {
+  background-color: var(--secondary-color);
+}
+
+.erp-table td.text-left {
+    text-align: left;
+}
+
+/* --- 폼 및 버튼 스타일 (StockUpdateForm) --- */
+.stock-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.stock-input {
+  width: 60px;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.stock-input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.stock-button {
+  padding: 8px 12px;
+  background-color: var(--success-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.stock-button:hover:not(:disabled) {
+  background-color: #278d46;
+}
+
+.stock-button:disabled {
+  background-color: #b8b8b8;
+  cursor: not-allowed;
+}
