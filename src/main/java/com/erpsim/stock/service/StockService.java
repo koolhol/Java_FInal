@@ -1,5 +1,3 @@
-// src/main/java/com/erpsim/stock/service/StockService.java
-
 package com.erpsim.stock.service;
 
 import com.erpsim.stock.domain.Stock;
@@ -11,11 +9,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
-@Transactional(readOnly = true) // 읽기 전용 트랜잭션 기본 설정
+@RequiredArgsConstructor // final 필드에 대한 생성자 자동 생성
+@Transactional(readOnly = true)
 public class StockService {
 
-    private StockRepository stockRepository;
+    private final StockRepository stockRepository; // 💡 수정: final 키워드 추가
 
     /**
      * 전체 재고 목록 조회 (GET 요청 처리용)
@@ -36,10 +34,7 @@ public class StockService {
         // 2. 엔티티 내부의 비즈니스 로직(updateQuantity)을 호출
         stock.updateQuantity(newQuantity);
 
-        // save를 명시적으로 호출할 필요는 없으나, 가독성을 위해 호출하는 경우도 많음
-        // stockRepository.save(stock); 
-
-        // 3. 변경된 엔티티 반환
+        // 3. 변경된 엔티티 반환 (JPA의 더티 체킹에 의해 자동 반영됨)
         return stock;
     }
 }
