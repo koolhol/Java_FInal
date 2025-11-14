@@ -27,9 +27,9 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-security'
 
     // 🔑 추가된 부분: JWT 라이브러리
-    implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
-    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
-    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+    //implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+    //runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+    //runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
 
     // MySQL Connector (runtime only, 최신 안정 버전)
     // 기존에 8.1.0 버전도 사용하셨습니다. 최신 버전 8.3.0으로 유지합니다.
