@@ -1,6 +1,6 @@
 package com.erpsim.stock.dto;
 
-public class StockUpdateRequestDto {
+public final class StockUpdateRequestDto {
     private Integer newQuantity;
 
     public StockUpdateRequestDto() {}

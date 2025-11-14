@@ -1,29 +1,26 @@
+// StockResponseDto.java (예시)
 package com.erpsim.stock.dto;
 
 import com.erpsim.stock.domain.Stock;
-import lombok.Builder;
 import lombok.Getter;
-
 import java.time.LocalDateTime;
 
 @Getter
-@Builder
 public class StockResponseDto {
-    private final Long id;
-    private final String productCode;
-    private final String productName;
-    private final Integer quantity;
-    private final String warehouseLocation;
-    private final LocalDateTime lastUpdatedDate;
+    private Long id;
+    private String productCode;
+    private String productName;
+    private Integer quantity;
+    private String warehouseLocation;
+    private LocalDateTime lastUpdatedDate;
 
-    public static StockResponseDto from(Stock entity) {
-        return StockResponseDto.builder()
-                .id(entity.getId())
-                .productCode(entity.getProductCode())
-                .productName(entity.getProductName())
-                .quantity(entity.getQuantity())
-                .warehouseLocation(entity.getWarehouseLocation())
-                .lastUpdatedDate(entity.getLastUpdatedDate())
-                .build();
+    // Entity를 받아 DTO를 생성하는 생성자
+    public StockResponseDto(Stock stock) {
+        this.id = stock.getId();
+        this.productCode = stock.getProductCode();
+        this.productName = stock.getProductName();
+        this.quantity = stock.getQuantity();
+        this.warehouseLocation = stock.getWarehouseLocation();
+        this.lastUpdatedDate = stock.getLastUpdatedDate();
     }
 }
