@@ -1,99 +1,283 @@
 /* src/App.css */
 
-/* --- 전체 컨테이너 및 헤더 --- */
+/* --- 1. 전역 및 기본 스타일 (Global & Body) --- */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap');
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #f4f7f9; /* ECOUNT 배경과 유사한 연한 회색 */
+    margin: 0;
+    color: #333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- 2. Layout.jsx 스타일 (신규) --- */
+.app-layout {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 0 12px 16px 12px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    color: #0067b8;
+    font-size: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0 0;
+}
+
+.sidebar li a {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #444;
+    transition: background-color 0.2s;
+}
+
+.sidebar li a:hover {
+    background-color: #f4f7f9;
+}
+
+/* NavLink의 .active 클래스 스타일 */
+.sidebar li a.active {
+    background-color: #e6f0f7;
+    color: #0067b8;
+    font-weight: 600;
+}
+
+.content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto; /* 내용 많아지면 스크롤 */
+    background-color: #f4f7f9;
+}
+
+
+/* --- 3. StockManagementPage.jsx 스타일 --- */
 .erp-container {
-  max-width: 1300px;
-  margin: 40px auto;
-  padding: 30px;
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
 
 .erp-header {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--primary-color);
-  text-align: center;
-  padding-bottom: 15px;
-  margin-bottom: 30px;
-  border-bottom: 2px solid var(--border-color);
+    font-size: 22px;
+    font-weight: 600;
+    color: #0067b8; /* ECOUNT의 파란색 강조 */
+    border-bottom: 2px solid #e9e9e9;
+    padding-bottom: 16px;
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
 }
 
 .erp-header .icon {
-  margin-right: 10px;
+    margin-right: 12px;
+    font-size: 26px;
 }
 
-/* --- 테이블 스타일 (StockListTable) --- */
+/* --- 4. StockListTable.jsx 스타일 --- */
 .table-wrapper {
-    overflow-x: auto; /* 테이블이 넘칠 경우 스크롤 허용 */
+    width: 100%;
+    overflow-x: auto; /* 테이블이 넓을 경우 가로 스크롤 */
 }
 
 .erp-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
+    width: 100%;
+    border-collapse: collapse; /* 테두리 겹침 방지 */
+    font-size: 14px;
 }
 
-.erp-table th, .erp-table td {
-  padding: 12px 15px;
-  border-bottom: 1px solid var(--border-color);
-  text-align: center;
+.erp-table th,
+.erp-table td {
+    border-bottom: 1px solid #e0e0e0; /* 행 구분선 */
+    padding: 12px 10px;
+    vertical-align: middle;
+    text-align: center;
 }
 
+/* 테이블 헤더(thead) */
 .erp-table th {
-  background-color: var(--primary-color);
-  color: white;
-  font-weight: 500;
-  text-transform: uppercase;
+    background-color: #f7f8fa; /* ECOUNT 헤더와 유사한 연한 회색 */
+    font-weight: 500;
+    color: #555;
+    border-top: 1px solid #d0d0d0;
+    border-bottom-width: 2px;
 }
 
+/* 테이블 본문(tbody) */
 .erp-table tbody tr:hover {
-  background-color: var(--secondary-color);
+    background-color: #f9f9f9; /* 마우스 오버 효과 */
 }
 
-.erp-table td.text-left {
+/* 특정 컬럼 너비 및 정렬 (JSX의 클래스 기준) */
+.erp-table .th-id { width: 5%; }
+.erp-table .th-code { width: 10%; }
+.erp-table .th-name { width: 25%; }
+.erp-table .th-quantity { width: 10%; }
+.erp-table .th-location { width: 10%; }
+.erp-table .th-date { width: 15%; }
+.erp-table .th-action { width: 25%; }
+
+.erp-table .text-left {
     text-align: left;
 }
 
-/* --- 폼 및 버튼 스타일 (StockUpdateForm) --- */
+.erp-table .text-date {
+    font-size: 13px;
+    color: #777;
+}
+
+
+/* --- 5. StockUpdateForm.jsx 스타일 --- */
 .stock-form {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px; /* 입력창과 버튼 사이 간격 */
 }
 
 .stock-input {
-  width: 60px;
-  padding: 8px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  text-align: center;
-  transition: border-color 0.2s;
+    width: 80px;
+    padding: 6px 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: right;
+    transition: border-color 0.2s;
 }
 
 .stock-input:focus {
-  border-color: var(--primary-color);
-  outline: none;
+    outline: none;
+    border-color: #0067b8; /* 포커스 시 파란색 테두리 */
 }
 
+/* 수량 수정 버튼 */
 .stock-button {
-  padding: 8px 12px;
-  background-color: var(--success-color);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.2s;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #0067b8; /* 파란색 테두리 */
+    background-color: #ffffff;
+    color: #0067b8;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
 .stock-button:hover:not(:disabled) {
-  background-color: #278d46;
+    background-color: #f0f7ff; /* 연한 파란색 배경 */
 }
 
 .stock-button:disabled {
-  background-color: #b8b8b8;
-  cursor: not-allowed;
+    border-color: #ccc;
+    background-color: #f0f0f0;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* --- 6. 신규 폼 스타일 (Shipment, PurchaseOrder) --- */
+.erp-form {
+    background-color: #fbfbfb;
+    border: 1px solid #e9e9e9;
+    border-radius: 4px;
+    padding: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-width: 400px;
+}
+
+.form-submit-button {
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    background-color: #0067b8;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-submit-button:hover {
+    background-color: #00569e;
+}
+
+/* PurchaseOrderPage의 간단한 폼 */
+.simple-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    flex-wrap: wrap;
+}
+.simple-form h3 {
+    margin: 0;
+    width: 100%;
+    margin-bottom: 8px;
+}
+.simple-form input {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.simple-form .form-submit-button.small {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #e9e9e9;
+    margin: 24px 0;
 }

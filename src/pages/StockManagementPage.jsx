@@ -1,48 +1,42 @@
 // src/pages/StockManagementPage.jsx
-import React, { useState, useCallback } from 'react';
+import React, { useCallback } from 'react';
+import StockListTable from '../components/StockListTable';
+import { useStockState, useStockDispatch } from '../contexts/StockContext'; // 1. Context Hook 임포트
 
-import StockListTable from '../components/StockListTable'; 
-
-// ⬇️ UI 확인을 위한 임시(Mock) 데이터 정의 ⬇️
-const MOCK_STOCKS = [
-    { id: 1, productCode: 'P001', productName: '고성능 노트북 Pro', quantity: 50, warehouseLocation: 'A-101', lastUpdatedDate: new Date().toISOString() },
-    { id: 2, productCode: 'P002', productName: '4K 모니터 27인치', quantity: 120, warehouseLocation: 'A-102', lastUpdatedDate: new Date().toISOString() },
-    { id: 3, productCode: 'P003', productName: '무선 마우스 G-Series', quantity: 300, warehouseLocation: 'B-205', lastUpdatedDate: new Date().toISOString() },
-    { id: 4, productCode: 'P004', productName: '인체공학 키보드', quantity: 80, warehouseLocation: 'A-101', lastUpdatedDate: new Date().toISOString() },
-];
+// ⬇️ UI 확인을 위한 임시(Mock) 데이터 정의 (제거) ⬇️
+// const MOCK_STOCKS = [...]; (제거됨)
 
 const StockManagementPage = () => {
-    const [stocks, setStocks] = useState(MOCK_STOCKS); 
+    // 1. Context에서 상태와 dispatch 함수를 가져옵니다.
+    const { stocks } = useStockState();
+    const dispatch = useStockDispatch();
 
-    // 2. 재고 업데이트 핸들러 함수 (API 호출 제거)
-    const handleUpdateStock = useCallback(async (id, newQuantity) => {
-        
-        console.log(`[MOCK] ID ${id} 품목의 수량을 ${newQuantity}로 업데이트 요청`);
-        
-        // 1. 상태(stocks)를 최신 데이터로 갱신 (화면 리렌더링)
-        const updatedStock = {
-            ...stocks.find(stock => stock.id === id),
-            quantity: newQuantity,
-            lastUpdatedDate: new Date().toISOString(), 
-        };
-
-        setStocks(prevStocks =>
-            prevStocks.map(stock => (stock.id === id ? updatedStock : stock))
-        );
-        alert(`ID ${id} 품목의 수량이 ${newQuantity}로 업데이트되었습니다. (Mock)`);
-        
-        return updatedStock; 
-    }, [stocks]); 
+    // 2. 재고 업데이트 핸들러 (API 호출 대신 dispatch 호출)
+    const handleUpdateStock = useCallback((id, newQuantity) => {
+        try {
+            // 3. Reducer에게 'UPDATE_QUANTITY' 액션을 전달합니다.
+            dispatch({
+                type: 'UPDATE_QUANTITY',
+                payload: { id, newQuantity }
+            });
+            alert(`ID ${id} 품목의 수량이 ${newQuantity}로 업데이트되었습니다.`);
+            
+        } catch (error) {
+            console.error("수정 실패:", error);
+            alert("오류가 발생했습니다.");
+        }
+        // dispatch는 React가 변경되지 않음을 보장하므로 의존성 배열에 추가합니다.
+    }, [dispatch]);
 
 
     return (
         <div className="erp-container"> 
             <h1 className="erp-header">
                 <span className="icon">📦</span> 
-                ERPSIM 재고 관리 시스템
+                재고 현황
             </h1>
             <StockListTable 
-                stocks={stocks} 
+                stocks={stocks} // 4. Context에서 받은 stocks를 전달
                 onUpdateQuantity={handleUpdateStock} 
             />
         </div>
@@ -50,5 +44,3 @@ const StockManagementPage = () => {
 };
 
 export default StockManagementPage;
-
-// ⬇️ 이전 코드에서 사용되던 useEffect나 fetchStocks 함수는 완전히 제거되었습니다. ⬇️
