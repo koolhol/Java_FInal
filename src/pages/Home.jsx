@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { movies } from "../data/movies";
 import { useState } from "react";
+import "./Home.css";
 
 export default function Home() {
   const n = useNavigate();
@@ -22,98 +23,106 @@ export default function Home() {
     setFilteredList(result);
   };
 
+  const handleReset = () => {
+    setKeyword("");
+    setFilteredList(movies);
+  };
+
+  const handleSelectMovie = (m) => {
+    localStorage.setItem("movie", m.title);
+    n("/date");
+  };
+
   return (
-    <div style={{ padding: 20 }}>
-      <h2>영화 선택</h2>
-      <h3>{user.realname} 님 환영합니다!</h3>
+    <div className="page home-page">
+      {/* 상단 헤더 */}
+      <header className="page-header">
+        <h2 className="page-title">영화 선택</h2>
+        <p className="page-subtitle">
+          {user.realname
+            ? `${user.realname} 님 환영합니다!`
+            : "영화를 선택해 주세요."}
+        </p>
+      </header>
 
-      {/* 검색창 */}
-      <div style={{ marginBottom: 20 }}>
-        <input
-          style={{ padding: 8, width: 200 }}
-          placeholder="영화 검색"
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-        />
-        <button style={{ marginLeft: 10 }} onClick={handleSearch}>
-          검색
-        </button>
-        <button
-          style={{ marginLeft: 10 }}
-          onClick={() => setFilteredList(movies)}
-        >
-          전체보기
-        </button>
-      </div>
-
-      {/* 영화 목록 그리드 */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(5, 1fr)",
-          gap: "20px",
-        }}
-      >
-        {filteredList.map((m, idx) => (
-          <div
-            key={idx}
-            style={{
-              border: "1px solid #ccc",
-              padding: 10,
-              borderRadius: 10,
-              textAlign: "center",
-              cursor: "pointer",
-            }}
-            onClick={() => {
-              // 선택한 영화 저장 후 다음 화면으로
-              localStorage.setItem("movie", m.title);
-              n("/date");
-            }}
-          >
-            <div
-              style={{
-                width: "100%",
-                height: "180px",
-                borderRadius: 10,
-                overflow: "hidden",
-                background: "#eee",
-                marginBottom: 10,
-              }}
+      {/* 메인 영역 */}
+      <main className="page-main">
+        <section className="page-left">
+          {/* 검색 영역 */}
+          <div className="search-row">
+            <input
+              className="input search-input"
+              placeholder="영화 검색"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+            />
+            <button
+              className="btn btn-primary search-btn"
+              onClick={handleSearch}
             >
-              {/* 포스터 URL이 없다면 기본 배경 */}
-              {m.poster.includes("http") ? (
-                <img
-                  src={m.poster}
-                  alt={m.title}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                  }}
-                />
-              ) : (
-                <div
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    fontSize: 12,
-                    color: "#555",
-                    padding: 5,
-                    textAlign: "center",
-                  }}
-                >
-                  포스터 이미지 URL을<br />movies.js에 넣어주세요.
-                </div>
-              )}
-            </div>
-
-            <div style={{ fontWeight: "bold" }}>{m.title}</div>
+              검색
+            </button>
+            <button
+              className="btn btn-secondary search-btn"
+              onClick={handleReset}
+            >
+              전체보기
+            </button>
           </div>
-        ))}
-      </div>
+
+          {/* 영화 카드 그리드 */}
+          <div className="card-grid">
+            {filteredList.map((m, idx) => (
+              <div
+                key={idx}
+                className="movie-card"
+                onClick={() => handleSelectMovie(m)}
+              >
+                <div className="movie-poster">
+                  {m.poster ? (
+                    <img
+                      src={m.poster}
+                      alt={m.title}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        borderRadius: "12px",
+                      }}
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        display: "flex",
+                        justifyContent: "center",
+                        alignItems: "center",
+                        fontSize: 12,
+                        color: "#555",
+                        padding: 5,
+                        textAlign: "center",
+                      }}
+                    >
+                      포스터 이미지 URL을
+                      <br />
+                      movies.js에 넣어주세요.
+                    </div>
+                  )}
+                </div>
+
+                <div className="movie-title">{m.title}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 오른쪽 영역은 나중에 예매 요약 넣을 때 사용해도 됨 */}
+        {/* <aside className="page-right">
+          ...
+        </aside> */}
+      </main>
     </div>
   );
 }

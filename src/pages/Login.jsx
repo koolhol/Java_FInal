@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./Login.css";
 
 export default function Login() {
   const n = useNavigate();
@@ -9,7 +10,6 @@ export default function Login() {
 
   const handleLogin = () => {
     const users = JSON.parse(localStorage.getItem("users") || "[]");
-
     const user = users.find((u) => u.id === id && u.pw === pw);
 
     if (!user) {
@@ -24,27 +24,49 @@ export default function Login() {
   };
 
   return (
-    <div style={{ padding: 20 }}>
-      <h2>로그인</h2>
+    <div className="page login-page">
+      <div className="login-main">
+        <div className="form-box">
+          <h2 className="form-title">로그인</h2>
 
-      <input
-        placeholder="아이디"
-        value={id}
-        onChange={(e) => setId(e.target.value)}
-        style={{ display: "block", marginBottom: 10 }}
-      />
-      <input
-        placeholder="비밀번호"
-        value={pw}
-        type="password"
-        onChange={(e) => setPw(e.target.value)}
-        style={{ display: "block", marginBottom: 10 }}
-      />
+          {/* 아이디 입력 */}
+          <div className="form-row">
+            <label className="label">아이디</label>
+            <input
+              className="input"
+              placeholder="아이디"
+              value={id}
+              onChange={(e) => setId(e.target.value)}
+            />
+          </div>
 
-      <button onClick={handleLogin}>로그인</button>
+          {/* 비밀번호 입력 */}
+          <div className="form-row">
+            <label className="label">비밀번호</label>
+            <input
+              className="input"
+              placeholder="비밀번호"
+              type="password"
+              value={pw}
+              onChange={(e) => setPw(e.target.value)}
+            />
+          </div>
 
-      <br /><br />
-      <button onClick={() => n("/register")}>회원가입</button>
+          {/* 버튼들 */}
+          <div className="btn-group">
+            <button className="btn btn-primary btn-block" onClick={handleLogin}>
+              로그인
+            </button>
+
+            <button
+              className="btn btn-secondary btn-block"
+              onClick={() => n("/register")}
+            >
+              회원가입
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,16 @@
+.seat-page .page-main {
+  align-items: flex-start;
+}
+
+/* 좌석 안내 문구 */
+.seat-info-text {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.seat-total-text {
+  font-size: 13px;
+  color: #e5e7eb;
+  margin-bottom: 16px;
+}
