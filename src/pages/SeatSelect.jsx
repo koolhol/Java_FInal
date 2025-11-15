@@ -14,7 +14,6 @@ export default function SeatSelect() {
 
   const recommended = greedyRecommendSeats([...initialSeats], totalPeople);
 
-  // 좌석 8x5
   const ROW = 5;
   const COL = 8;
 
@@ -23,7 +22,6 @@ export default function SeatSelect() {
 
     const newSeats = [...seatState];
 
-    // 선택 해제
     if (newSeats[idx] === 2) {
       newSeats[idx] = 0;
       setSeatState(newSeats);
