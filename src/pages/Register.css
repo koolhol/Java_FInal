@@ -1,0 +1,10 @@
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.register-page .form-box {
+  width: 440px; /* 로그인보다 조금 넓게 */
+}

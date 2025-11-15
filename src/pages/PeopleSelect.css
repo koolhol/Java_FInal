@@ -1,0 +1,45 @@
+.people-page .page-main {
+  align-items: flex-start;
+}
+
+.people-page .page-header {
+  margin-bottom: 18px;
+}
+
+/* 인원 선택 레이아웃 */
+.people-select-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 260px;
+}
+
+/* 성인/청소년 라벨 */
+.people-label {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* 드롭다운 select 스타일 */
+.people-select {
+  width: 100%;
+  padding: 10px 12px;
+  background: #111827;
+  color: #f1f5f9;
+  border: 1px solid #4b5563;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.people-select:focus {
+  border-color: #ff3040;
+  box-shadow: 0 0 0 1px rgba(255, 48, 64, 0.7);
+}
+
+/* 다음 버튼 */
+.people-next-btn {
+  margin-top: 24px;
+  width: 100%;
+}

@@ -1,0 +1,14 @@
+.time-page .page-main {
+  align-items: flex-start;
+}
+
+.time-page .page-header {
+  margin-bottom: 18px;
+}
+
+/* 시간 버튼 리스트 영역 */
+.time-page .option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

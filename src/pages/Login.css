@@ -1,0 +1,24 @@
+/* 로그인 페이지 전체 위치 */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* 로그인 박스를 가운데 카드처럼 */
+.login-page .form-box {
+  width: 380px;
+}
+
+/* 로그인 페이지 아래쪽에 보조 링크(회원가입 등)가 있다면 */
+.login-footer {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.login-footer span {
+  cursor: pointer;
+  color: #ff3040;
+}

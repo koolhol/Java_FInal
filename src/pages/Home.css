@@ -1,0 +1,13 @@
+.home-page .page-main {
+  align-items: flex-start;
+}
+
+/* 상단 타이틀 쪽 여백 살짝 늘리기 */
+.home-page .page-header {
+  margin-bottom: 28px;
+}
+
+/* 검색줄과 카드 그리드 사이 간격 */
+.home-page .search-row {
+  margin-bottom: 24px;
+}
