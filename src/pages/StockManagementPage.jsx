@@ -1,20 +1,16 @@
 // src/pages/StockManagementPage.jsx
 import React, { useCallback } from 'react';
 import StockListTable from '../components/StockListTable';
-import { useStockState, useStockDispatch } from '../contexts/StockContext'; // 1. Context Hook 임포트
-
-// ⬇️ UI 확인을 위한 임시(Mock) 데이터 정의 (제거) ⬇️
-// const MOCK_STOCKS = [...]; (제거됨)
+import { useStockState, useStockDispatch } from '../contexts/StockContext';
+import ContentToolbar from '../components/ContentToolbar'; // 1. 툴바 임포트
 
 const StockManagementPage = () => {
-    // 1. Context에서 상태와 dispatch 함수를 가져옵니다.
+    // ... (기존 useStockState, useStockDispatch, handleUpdateStock 로직은 그대로 둡니다) ...
     const { stocks } = useStockState();
     const dispatch = useStockDispatch();
 
-    // 2. 재고 업데이트 핸들러 (API 호출 대신 dispatch 호출)
     const handleUpdateStock = useCallback((id, newQuantity) => {
         try {
-            // 3. Reducer에게 'UPDATE_QUANTITY' 액션을 전달합니다.
             dispatch({
                 type: 'UPDATE_QUANTITY',
                 payload: { id, newQuantity }
@@ -25,18 +21,37 @@ const StockManagementPage = () => {
             console.error("수정 실패:", error);
             alert("오류가 발생했습니다.");
         }
-        // dispatch는 React가 변경되지 않음을 보장하므로 의존성 배열에 추가합니다.
     }, [dispatch]);
-
 
     return (
         <div className="erp-container"> 
+            
+            {/* 2. 스크린샷의 제목 ("품목")과 유사하게 헤더 수정 */}
             <h1 className="erp-header">
-                <span className="icon">📦</span> 
-                재고 현황
+                품목 (재고 현황)
             </h1>
+
+            {/* 3. "추가/수정/삭제" 툴바 추가 */}
+            <ContentToolbar
+                // 나중에 필요하면 여기에 함수를 연결합니다.
+                // onAdd={() => alert('추가 버튼 클릭!')}
+            />
+
+            {/* 4. 스크린샷의 "검색조건" 영역 (가짜) */}
+            <div className="search-box">
+                <span className="search-title">검색조건</span>
+                <select className="fake-select">
+                    <option>전체</option>
+                    <option>상품</option>
+                    <option>기타</option>
+                </select>
+                <input type="text" placeholder="검색어 or 품목코드" className="fake-input" />
+                <button className="search-btn">조회</button>
+            </div>
+            
+            {/* 5. 기존 테이블 */}
             <StockListTable 
-                stocks={stocks} // 4. Context에서 받은 stocks를 전달
+                stocks={stocks} 
                 onUpdateQuantity={handleUpdateStock} 
             />
         </div>
