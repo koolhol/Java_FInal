@@ -1,16 +1,113 @@
-.seat-page .page-main {
-  align-items: flex-start;
+/* 좌석 선택 페이지 전체 레이아웃 */
+.seat-page .seat-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
 }
 
-/* 좌석 안내 문구 */
-.seat-info-text {
-  font-size: 13px;
+/* 상단 타이틀 영역 */
+.seat-header {
+  margin-bottom: 40px;
+}
+
+.seat-subtitle {
+  margin-top: 8px;
   color: #9ca3af;
-  margin-bottom: 4px;
+  font-size: 14px;
 }
 
-.seat-total-text {
-  font-size: 13px;
+.seat-guide {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+.seat-total {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #f9fafb;
+}
+
+/* 스크린 바 */
+.seat-screen {
+  width: 520px;
+  height: 40px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #374151;
+}
+
+/* 좌석 그리드 */
+.seat-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+/* 좌석 하나 (둥근 네모 스타일) */
+.seat-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* 범례 영역 */
+.seat-legend-row {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 14px;
   color: #e5e7eb;
-  margin-bottom: 16px;
+}
+
+.seat-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-square {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.legend-recommend {
+  background: #3b82f6; /* 파랑 */
+}
+
+.legend-selected {
+  background: #22c55e; /* 초록 */
+}
+
+.legend-reserved {
+  background: #6b7280; /* 회색 */
+}
+
+/* 버튼 영역 */
+.seat-button-row {
+  margin-top: 40px;
+  display: flex;
+  gap: 16px;
+}
+
+/* 예매 완료 버튼은 스샷처럼 왼쪽에 큰 빨간 버튼 느낌 */
+.seat-done-btn {
+  padding: 12px 36px;
+  font-size: 16px;
+}
+
+/* 예매 취소는 서브 버튼 느낌 */
+.seat-cancel-btn {
+  padding: 12px 24px;
+  font-size: 15px;
 }
