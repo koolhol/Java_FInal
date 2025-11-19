@@ -32,6 +32,13 @@ function readSelectedInfo() {
     if (seatRaw) {
       const seatIdxList = JSON.parse(seatRaw);
 
+      /*
+        ✅ 순차 탐색 적용(Sequential Search)
+        seatIdxList 배열을 "앞에서부터 순서대로" 탐색하면서
+        - 현재 인덱스를 행/열로 계산하여
+        - 사람이 읽을 수 있는 좌석 번호 문자열로 변환함.
+        → 배열을 정해진 순서대로 하나씩 확인하는 '순차 탐색' 구조.
+      */
       if (Array.isArray(seatIdxList) && seatIdxList.length > 0) {
         const COL = 8; // 한 줄에 8좌석
 
@@ -62,6 +69,13 @@ export default function Home() {
   // 오른쪽 티켓 정보 패널에서 사용할 데이터
   const selectedInfo = readSelectedInfo();
 
+  /*
+    ✅ 순차 탐색 적용(Sequential Search)
+    검색 기능에서 movies 배열 전체를 filter()로 순서대로 훑으며,
+    - 영화 제목이 검색 키워드를 포함하는지
+    - 앞에서부터 하나씩 검사하는 방식.
+    즉, 조건을 만족하는 항목을 찾기 위해 배열을 처음부터 끝까지 탐색 → 순차 탐색.
+  */
   const handleSearch = () => {
     if (keyword.trim() === "") {
       setFilteredList(movies);
@@ -71,6 +85,7 @@ export default function Home() {
     const result = movies.filter((m) =>
       m.title.toLowerCase().includes(keyword.toLowerCase())
     );
+
     setFilteredList(result);
   };
 

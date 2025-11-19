@@ -42,7 +42,20 @@ export default function SeatSelect() {
   const info = readSelectedInfo();
   const totalPeople = info.total;
 
-  // 추천 좌석 계산 (기능 유지)
+  /*  
+    ✅ 그리디 알고리즘(Greedy Algorithm) 적용 부분  
+    greedyRecommendSeats() 함수는 현재 좌석 상태를 기반으로  
+    "가장 좋은 선택(가장 중앙에 가장 가까운 좌석 또는 가장 가까운 연속된 자리)" 을  
+    **매 단계마다 즉시 선택하는 방식**으로 최적의 좌석 추천을 수행한다.
+
+    - 전체 좌석을 한꺼번에 고려하여 비싼 계산을 하지 않음
+    - 가장 좋은 자리 → 그 다음으로 좋은 자리 순서로 빠르게 선정
+    - 즉, "각 단계에서 최선의 선택을 반복하여 전체 선택을 구성"하는 그리디 알고리즘 구조
+
+    예) 2명 선택 시  
+      1) 중앙에 가장 가까운 좌석 선택  
+      2) 그 좌석의 주변 중 가장 좋은 좌석 선택  
+  */
   const recommended = greedyRecommendSeats([...initialSeats], totalPeople);
 
   const ROW = 5;
@@ -72,6 +85,7 @@ export default function SeatSelect() {
     setSeatState(newSeats);
   };
 
+  // 추천 좌석인지 확인
   const isRecommended = (idx) => recommended.some((pair) => pair.includes(idx));
 
   const handleDone = () => {
@@ -84,13 +98,13 @@ export default function SeatSelect() {
       return;
     }
 
-    // 선택 좌석을 로컬스토리지에 저장 (기능 유지)
+    // 선택 좌석 저장
     localStorage.setItem("selectedSeats", JSON.stringify(selectedIdxList));
     n("/done");
   };
 
   const handleCancel = () => {
-    // 예매 정보 초기화 (기능 유지)
+    // 예매 전체 초기화
     localStorage.removeItem("movie");
     localStorage.removeItem("date");
     localStorage.removeItem("time");
@@ -133,11 +147,11 @@ export default function SeatSelect() {
             const isMySeat = val === 2;
             const isRec = isRecommended(idx);
 
-            let color = "#e5e7eb"; // 기본 좌석색 (밝은 회색)
+            let color = "#e5e7eb"; // 기본 좌석색
 
             if (isReserved) color = "#4b5563"; // 예약석
-            else if (isRec) color = "#3b82f6"; // 추천좌석 (파랑)
-            if (isMySeat) color = "#22c55e"; // 내가 선택한 좌석 (초록)
+            else if (isRec) color = "#3b82f6"; // 추천좌석(파랑)
+            if (isMySeat) color = "#22c55e"; // 선택좌석(초록)
 
             return (
               <div
