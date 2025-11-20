@@ -1,4 +1,4 @@
-// src/main/java/com/erpsim/stock/controller/ShipmentController.java
+// 출하 기록 삭제
 
 package com.erpsim.stock.controller;
 
@@ -54,9 +54,8 @@ public class ShipmentController {
         }
     }
 
-    /**
-     * 🚨 신규 추가: 출하 기록 삭제 엔드포인트
-     */
+    //출하 기록 삭제 엔드포인트
+
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteShipment(@PathVariable Long id) {
         try {

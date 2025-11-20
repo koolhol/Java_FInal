@@ -1,3 +1,6 @@
+//출하 처리 요청
+
+
 package com.erpsim.stock.controller;
 
 import com.erpsim.stock.domain.Stock;

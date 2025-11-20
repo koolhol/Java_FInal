@@ -1,3 +1,4 @@
+//재고  CRUD 로직 단일 트랜잭션
 package com.erpsim.stock.service;
 
 import com.erpsim.stock.domain.Stock;
@@ -23,10 +24,8 @@ public class StockService {
         this.shipmentService = shipmentService;
     }
 
-    // -------------------------------------------------------
-    // ⚙️ 재고 기본 관리 메서드
-    // -------------------------------------------------------
-
+    // 재고 기본 관리 메서드
+    
     @Transactional
     public Stock createStock(StockRequestDto requestDto) {
         Stock newStock = Stock.builder()
@@ -42,7 +41,7 @@ public class StockService {
         return stockRepository.findAll();
     }
 
-    // ✅ 단일 재고 조회 (productCode 기준, 첫 번째 항목 반환)
+    // 단일 재고 조회 (productCode 기준, 첫 번째 항목 반환)
     public Stock findStockByProductCode(String productCode) {
         List<Stock> stockList = stockRepository.findByProductCodeContainingIgnoreCase(productCode);
         if (stockList.isEmpty()) {
@@ -71,7 +70,7 @@ public class StockService {
     }
 
     // -------------------------------------------------------
-    // 🚚 출하 처리 관련 메서드
+    // 출하 처리 관련 메서드
     // -------------------------------------------------------
     @Transactional(readOnly = false)
     public void processShipment(ShipmentRequestDto requestDto) {

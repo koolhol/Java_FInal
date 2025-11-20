@@ -1,5 +1,3 @@
-// src/main/java/com/erpsim/stock/dto/StockRequest.java (전체 코드)
-
 package com.erpsim.stock.dto;
 
 import lombok.AllArgsConstructor;
@@ -20,9 +18,9 @@ public class StockRequestDto {
     private String productName;
     private Integer quantity;
 
-    // ✅ [수정] 검색 파라미터로도 사용될 수 있도록 String 타입으로 유지
+    // 검색 파라미터로도 사용될 수 있도록 String 타입으로 유지
     private String warehouseLocation;
 
-    // ✅ [추가] '전체' 검색 시 사용될 키워드 필드
+    // '전체' 검색 시 사용될 키워드 필드
     private String keyword;
 }

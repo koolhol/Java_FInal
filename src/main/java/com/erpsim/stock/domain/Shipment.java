@@ -1,3 +1,6 @@
+// 출하 기록
+
+
 package com.erpsim.stock.domain;
 
 import jakarta.persistence.*;
@@ -8,7 +11,6 @@ import lombok.AccessLevel;
 
 @Entity
 @Getter
-// ⬇️ 수정: AccessType.PROTECTED -> AccessLevel.PROTECTED
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "shipment")
 public class Shipment {
@@ -32,11 +34,11 @@ public class Shipment {
     @Column(nullable = false)
     private Integer shippedQuantity;
 
-    // 출하를 요청한 고객사 (추가된 필드)
+    // 출하를 요청한 고객사
     @Column(nullable = false)
     private String customerName;
 
-    // 출하 시간 (기록이 생성된 시간)
+    // 출하 시간
     @Column(nullable = false)
     private LocalDateTime shipmentDate;
 

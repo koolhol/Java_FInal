@@ -1,5 +1,7 @@
-// src/main/java/com/erpsim/stock/service/ShipmentService.java
-
+// 출하 이력 관리 로직
+// processShipment 는 재고를 조회하고 수량 검증후 감소시키고 
+// createShipmentRecord를 호출하여 출하기록 생성 또한
+// deleteShipmentRecordf로 출하 기록을 삭제
 package com.erpsim.stock.service;
 
 import com.erpsim.stock.domain.Shipment;
@@ -83,9 +85,9 @@ public class ShipmentService {
         );
     }
 
-    /**
-     * 🚨 신규 추가: 출하 기록을 ID로 삭제합니다.
-     */
+
+     //출하 기록을 ID로 삭제합니다.
+
     @Transactional
     public void deleteShipmentRecord(Long shipmentId) {
         shipmentRepository.deleteById(shipmentId);
