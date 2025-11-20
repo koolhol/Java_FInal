@@ -1,25 +1,28 @@
+// src/main/java/com/erpsim/stock/dto/StockRequest.java (전체 코드)
+
 package com.erpsim.stock.dto;
 
 import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-// Lombok 어노테이션을 사용하여 Getters, Setters, 생성자를 자동으로 만듭니다.
-@Getter
-@Setter
+/**
+ * 재고 등록 및 업데이트 요청 시 사용되는 DTO (Data Transfer Object)입니다.
+ * 프론트엔드에서 보낸 데이터를 받아 엔티티로 변환하는 데 사용됩니다.
+ */
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class StockRequestDto {
-
-    // ID는 DB가 자동으로 생성하므로 제외
-
-    // 사용자가 입력할 필드
     private String productCode;
     private String productName;
-    private Integer quantity; // 현재 수량이 아닌, 추가할/설정할 수량
+    private Integer quantity;
+
+    // ✅ [수정] 검색 파라미터로도 사용될 수 있도록 String 타입으로 유지
     private String warehouseLocation;
 
-    // '수량'이라는 필드명을 명확히 하려면 아래 필드를 추가할 수도 있습니다.
-    // private Integer stockQuantity;
+    // ✅ [추가] '전체' 검색 시 사용될 키워드 필드
+    private String keyword;
 }

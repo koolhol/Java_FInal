@@ -1,11 +1,10 @@
 package com.erpsim.stock.controller;
 
 import com.erpsim.stock.domain.Stock;
-import com.erpsim.stock.dto.StockRequestDto;
-import com.erpsim.stock.dto.StockResponseDto;
-import com.erpsim.stock.dto.StockUpdateRequestDto;
+import com.erpsim.stock.dto.*;
 import com.erpsim.stock.service.StockService;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,59 +18,86 @@ public class StockController {
 
     private final StockService stockService;
 
-    // 생성자 주입
     public StockController(StockService stockService) {
         this.stockService = stockService;
     }
 
-    // --- 1. 재고 등록 (POST) ---
-    /**
-     * 새로운 재고 품목을 등록합니다.
-     */
+    // --- 1. 재고 등록 (POST)
     @PostMapping
     public ResponseEntity<StockResponseDto> addStock(@RequestBody StockRequestDto requestDto) {
-
         Stock savedStock = stockService.createStock(requestDto);
-
-        // ResponseDto로 변환하여 반환
         return new ResponseEntity<>(new StockResponseDto(savedStock), HttpStatus.CREATED);
     }
 
-    // --- 2. 전체 재고 조회 (GET) ---
-    /**
-     * 모든 재고 목록을 조회합니다.
-     */
+    // --- 2. 전체 재고 조회 (GET)
     @GetMapping
     public ResponseEntity<List<StockResponseDto>> getStockList() {
-
-        // 1. Service에서 엔티티 리스트를 가져옵니다.
         List<Stock> stockEntities = stockService.findAllStocks();
-
-        // 2. Stream을 사용하여 엔티티를 응답 DTO로 변환합니다.
         List<StockResponseDto> stocks = stockEntities.stream()
-                .map(StockResponseDto::new) // StockResponseDto가 Stock 엔티티를 받는 생성자를 가지고 있어야 합니다.
+                .map(StockResponseDto::new)
                 .collect(Collectors.toList());
-
         return ResponseEntity.ok(stocks);
     }
 
-    // --- 3. 재고 수량 수정 (PUT/PATCH) ---
-    /**
-     * 특정 재고 품목의 수량을 업데이트합니다.
-     */
+    // --- 3. 단일 재고 조회 (productCode 기준)
+    @GetMapping("/code/{productCode}")
+    public ResponseEntity<StockResponseDto> getStockByProductCode(@PathVariable String productCode) {
+        try {
+            Stock stock = stockService.findStockByProductCode(productCode);
+            return ResponseEntity.ok(new StockResponseDto(stock));
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+    }
+
+    // --- 4. 재고 수량 수정 (PUT / PATCH)
     @PutMapping("/{id}/quantity")
     public ResponseEntity<?> updateStockQuantity(@PathVariable Long id,
                                                  @RequestBody StockUpdateRequestDto requestDto) {
         try {
-            // 💡 오류 수정: stockService.createStock 대신,
-            //    정상적인 stockService.updateStockQuantity를 호출합니다.
             Stock updatedStock = stockService.updateStockQuantity(id, requestDto.getNewQuantity());
-
-            // ResponseDto로 변환하여 반환
             return ResponseEntity.ok(new StockResponseDto(updatedStock));
-
         } catch (EntityNotFoundException e) {
-            // 해당 ID의 재고가 없을 경우 404 Not Found를 반환
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
+    }
+
+    // --- 5. 재고 전체 정보 수정 (PUT)
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateAllStockInfo(@PathVariable Long id,
+                                                @RequestBody StockUpdateAllRequestDto requestDto) {
+        try {
+            Stock updatedStock = stockService.updateAllStockInfo(id, requestDto);
+            return ResponseEntity.ok(new StockResponseDto(updatedStock));
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
+    // --- 6. 출하 처리 (POST /shipment)
+    @PostMapping("/shipment")
+    public ResponseEntity<String> processShipment(@Valid @RequestBody ShipmentRequestDto requestDto) {
+        try {
+            stockService.processShipment(requestDto);
+            return ResponseEntity.ok("출하 처리가 성공적으로 완료되었습니다.");
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("출하 처리 중 오류가 발생했습니다.");
+        }
+    }
+
+    // --- 7. 재고 삭제 (DELETE)
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteStock(@PathVariable Long id) {
+        try {
+            stockService.deleteStock(id);
+            return ResponseEntity.noContent().build();
+        } catch (EntityNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         }
     }

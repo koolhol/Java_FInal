@@ -1,10 +1,12 @@
-// src/main/java/com/erpsim/stock/JavaBackFinalApplication.java
+// src/main/java/com/erpsim/stock/JavaBackFinalApplication.java (수정된 전체 코드)
 
 package com.erpsim.stock;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing; // ✅ 필요한 import 추가
 
+@EnableJpaAuditing // ✅ JPA Auditing 기능 활성화!
 @SpringBootApplication
 public class JavaBackFinalApplication {
 
