@@ -1,3 +1,6 @@
+// 발주서 관리  새로운 발주서 등록 현재 
+// 발주 목록을 API 를 통해 불러와 테이블로 표시
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPurchaseOrder, getPurchaseOrders } from '../api/stockApi'; 
 
@@ -64,7 +67,6 @@ function PurchaseOrderPage() {
         }
     };
     
-    // ⚠️ 오류 해결을 위해 OrderListTable 컴포넌트 대신 테이블을 직접 렌더링합니다.
     const OrderTable = ({ orders }) => (
         <table>
             <thead>

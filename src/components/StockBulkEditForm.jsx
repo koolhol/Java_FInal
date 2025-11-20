@@ -1,4 +1,4 @@
-// src/components/StockBulkEditForm.jsx (수정본)
+// 여러 재고 항목을 동시에 일괄 수정하는 모달폼
 
 import React, { useState } from 'react';
 import { updateAllStockInfo } from '../api/stockApi'; 
@@ -63,7 +63,7 @@ const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
                 {error && <p style={{ color: 'red' }}>{error}</p>}
                 {successMessage && <p style={{ color: 'green' }}>{successMessage}</p>}
                 
-                {/* 테이블 컨테이너 (스크롤 가능) */}
+                {/* // 테이블 컨테이너 (스크롤 가능)  */}
                 <div style={{ overflowY: 'auto', marginBottom: '20px' }}>
                     <table className="erp-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
@@ -108,19 +108,18 @@ const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
                                         />
                                     </td>
                                     <td>
-                                        {/* 🚨🚨🚨 수정됨: 창고 위치 필드 (readOnly + 배경색 추가) */}
+                                        {/*창고 위치 필드 (readOnly + 배경색 추가) */}
                                         <input 
                                             type="text" 
                                             value={stock.warehouseLocation} 
                                             readOnly
-                                            // readOnly 상태이므로 onChange는 사실상 무시됩니다.
+                                            // readOnly 상태이므로 onChange는 사실상 무시
                                             onChange={(e) => handleFieldChange(stock.id, 'warehouseLocation', e.target.value)} 
-                                            // 🚨 배경색을 회색으로 변경하고 커서 스타일 변경
                                             style={{ 
                                                 border: '1px solid #ddd', 
                                                 width: '90%',
-                                                backgroundColor: '#e9ecef', // 연한 회색 배경
-                                                cursor: 'default' // 마우스 오버 시 일반 커서 유지
+                                                backgroundColor: '#e9ecef',
+                                                cursor: 'default' 
                                             }}
                                         />
                                     </td>

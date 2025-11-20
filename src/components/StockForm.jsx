@@ -1,20 +1,19 @@
-// src/components/StockForm.jsx
-
+// 새 재고를 등록하거나 기존 재고를 개별 수정하는 모달폼
 import React, { useState, useEffect } from 'react';
 import { addStock, updateAllStockInfo } from '../api/stockApi'; 
 
-// ✅ 인라인 스타일 객체 정의
+
 const modalOverlayStyle = {
     position: 'fixed', 
     top: 0, 
     left: 0, 
     width: '100%', 
     height: '100%',
-    backgroundColor: 'rgba(0, 0, 0, 0.7)', // 반투명 배경
+    backgroundColor: 'rgba(0, 0, 0, 0.7)', 
     display: 'flex', 
     justifyContent: 'center', 
     alignItems: 'center', 
-    zIndex: 1000 // 최상단에 표시
+    zIndex: 1000 
 };
 const modalContentStyle = {
     backgroundColor: 'white', 
@@ -73,7 +72,6 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
-        // ... (유효성 검사 로직 유지) ...
         if (!form.productCode || !form.productName || form.quantity < 0 || !form.warehouseLocation) {
             setError('모든 필수 정보를 올바르게 입력해주세요.');
             return;
@@ -99,7 +97,6 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
     };
 
     return (
-        // ✅ 인라인 스타일 적용
         <div style={modalOverlayStyle}> 
             <div style={modalContentStyle}>
                 <h3 className="modal-header">{isEditMode ? '재고 정보 수정' : '새 재고 등록'}</h3>

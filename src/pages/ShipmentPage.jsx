@@ -1,4 +1,5 @@
-// src/pages/ShipmentPage.jsx
+// 재고 출하 
+// 품목 코드를 입력하여 재고 정보를 조회
 
 import React, { useState } from "react";
 import { getStockByProductCode, processShipment } from "../api/stockApi";
@@ -7,7 +8,6 @@ const ShipmentPage = () => {
     const [rows, setRows] = useState([{ productCode: "", data: null, shipQuantity: "" }]);
     const [customerName, setCustomerName] = useState("");
 
-    // 품목 코드 입력 후 blur 이벤트 → API 조회
     const handleProductCodeBlur = async (index, productCode) => {
         if (!productCode) return;
 

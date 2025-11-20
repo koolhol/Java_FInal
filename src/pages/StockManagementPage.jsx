@@ -1,5 +1,4 @@
-// src/pages/StockManagementPage.jsx (최종 업데이트 텍스트 제거)
-
+// 재고 현황 메인페이지
 import React, { useState, useEffect, useCallback } from 'react';
 import StockListTable from '../components/StockListTable';
 import ContentToolbar from '../components/ContentToolbar';
@@ -24,12 +23,11 @@ const StockManagementPage = () => {
     const [isBulkEditVisible, setIsBulkEditVisible] = useState(false); 
     const [isBulkDeleteVisible, setIsBulkDeleteVisible] = useState(false); 
 
-    // ----------------------- DB에서 재고 리스트 로드 (검색 조건 적용 가능)
+    // DB에서 재고 리스트 로드 (검색 조건 적용 가능)
     const fetchStocks = useCallback(async (searchParams = {}) => {
         setLoading(true);
         setError(null);
         try {
-            // NOTE: StockListTable에서 포맷팅을 직접 처리하므로, 데이터를 그대로 저장합니다.
             const data = await getStockList(searchParams); 
             setStocks(data);
         } catch (err) {
@@ -57,7 +55,7 @@ const StockManagementPage = () => {
     };
 
 
-    // ----------------------- (기존 모달/핸들러 로직 유지)
+    // ----------------------- (기존 모달/핸들러 로직)
     const handleUpdateStock = useCallback(async (id, newQuantity) => {
          // ... (로직 유지)
     }, []);
@@ -101,8 +99,6 @@ const StockManagementPage = () => {
     return (
         <div className="erp-container">
             <h1 className="erp-header">재고 현황</h1>
-            
-            {/* 🚨 [제거] 여기에 있던 '최종 업데이트' 텍스트를 삭제했습니다. */}
 
             {/* 툴바 */}
             <ContentToolbar

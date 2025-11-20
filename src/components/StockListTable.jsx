@@ -1,4 +1,4 @@
-// src/components/StockListTable.jsx (날짜 포맷팅 유지)
+// 재고 목록을 표시하는 테이블
 
 import React from 'react';
 
@@ -8,9 +8,9 @@ const StockListTable = ({ stocks, selectedStockId, setSelectedStockId }) => {
         setSelectedStockId(prevId => (prevId === stockId ? null : stockId));
     };
 
-    /**
-     * 날짜 문자열을 한국어 사용자 친화적인 형식으로 변환합니다.
-     */
+
+    // 날짜 문자열을 한국어 사용자 친화적인 형식
+
     const formatDate = (dateString) => {
         if (!dateString) return '정보 없음';
         

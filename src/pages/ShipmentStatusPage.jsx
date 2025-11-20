@@ -1,5 +1,4 @@
-// src/pages/ShipmentStatusPage.jsx (새로 생성)
-
+// 출하 현황 목록
 import React, { useState, useEffect } from 'react';
 import { getShipmentStatusList } from '../api/shipmentApi'; // 새로 만든 API 함수 임포트
 
