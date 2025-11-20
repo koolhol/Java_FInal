@@ -1,99 +1,406 @@
 /* src/App.css */
 
-/* --- 전체 컨테이너 및 헤더 --- */
+/* --- 1. 전역 및 기본 스타일 (Global & Body) --- */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    margin: 0;
+    color: #333;
+    background-color: #F5F5F5; /* 기본 배경색 */
+    font-size: 13px; /* ERP는 폰트가 작은 경향이 있음 */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- 2. Layout.jsx - 전체 레이아웃 구조 --- */
+.app-layout {
+    display: flex;
+    flex-direction: column; /* 세로로 배치: 헤더, 툴바, 바디 */
+    height: 100vh;
+}
+
+.body-container {
+    display: flex;
+    flex: 1; /* 남은 공간 전체 차지 */
+    overflow: hidden; /* 스크롤바가 필요 이상으로 생기는 것 방지 */
+}
+
+/* --- 3. Layout.jsx - 상단 파란색 헤더 --- */
+.top-header {
+    background-color: #3A81C2; /* '얼마에요'의 메인 파란색 */
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    height: 40px;
+}
+.top-header .logo {
+    font-size: 16px;
+    font-weight: 700;
+}
+.top-header .logo span {
+    margin-right: 12px;
+}
+.top-header .company-name {
+    font-weight: 400;
+    font-size: 14px;
+}
+.top-header .year-select {
+    font-size: 13px;
+    background-color: #2F699E;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+.top-header .header-utils {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* src/App.css 에서 이 부분만 교체하세요 */
+
+/* --- 4. Layout.jsx - 메인 아이콘 툴바 (새 스타일) --- */
+.main-toolbar {
+    background-color: #F0F0F0;
+    border-bottom: 1px solid #C5C5C5;
+    height: auto; /* 높이 자동 */
+    padding: 8px 12px;
+}
+.main-toolbar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 4px;
+}
+.main-toolbar .fake-btn {
+    font-size: 12px; /* 폰트 크기 축소 */
+    color: #444;
+    padding: 4px 6px;
+    border: 1px solid transparent; /* 평소엔 테두리 숨김 */
+    border-radius: 4px;
+    cursor: default;
+    text-align: center; /* 텍스트 가운데 정렬 */
+    width: 80px; /* 버튼 너비 고정 */
+}
+/* 아이콘 버튼에 마우스 올리면 테두리 보이기 */
+.main-toolbar .fake-btn:hover {
+    border: 1px solid #BDBDBD;
+    background-color: #E9E9E9;
+}
+.toolbar-icon {
+    font-size: 24px; /* 아이콘 크기 */
+    margin-bottom: 4px;
+    height: 28px; /* 아이콘 영역 높이 고정 */
+}
+
+/* --- 5. Layout.jsx - 사이드바 (새 스타일) --- */
+.sidebar {
+    width: 220px;
+    background-color: #3D4A5D; /* 어두운 배경색 */
+    color: white; /* 텍스트 흰색 */
+    padding: 0; /* 패딩 제거 */
+    overflow-y: auto;
+    border-right: 1px solid #D0D0D0;
+}
+.sidebar-header {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 16px;
+    background-color: #4A5A6E; /* 헤더 배경색 */
+    border-bottom: 1px solid #5A6A7E;
+    margin-bottom: 0;
+}
+.sidebar-header h3 {
+    margin: 0;
+    color: white;
+}
+.tree-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+/* 카테고리 헤더 (예: 기초정보, 재고/생산) */
+.tree-category > span {
+    font-weight: 700;
+    font-size: 13px;
+    display: block;
+    padding: 10px 16px;
+    cursor: pointer;
+    background-color: #5A6A7E;
+    border-bottom: 1px solid #4A5A6E;
+}
+.tree-items {
+    list-style: none;
+    padding: 4px 0 4px 16px; /* 들여쓰기 */
+    display: none; /* 기본 숨김 */
+    /* 간단한 연결선 효과 */
+    border-left: 1px dotted #888;
+    margin-left: 12px;
+}
+.tree-category.active > .tree-items {
+    display: block;
+}
+.tree-items li {
+    padding: 0;
+}
+/* 아이콘 기본 스타일 */
+.tree-icon {
+    margin-right: 6px;
+    font-size: 14px;
+    color: #E0E0E0; /* 아이콘 색상 */
+}
+/* 실제 링크 (NavLink) */
+.tree-items a { 
+    display: block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    color: white;
+    font-size: 13px;
+    /* Flexbox로 아이콘과 텍스트 정렬 */
+    display: flex;
+    align-items: center;
+}
+/* 가짜 아이템 (fake-item) */
+.tree-items .fake-item {
+    color: #CCC; /* 가짜 아이템은 연한 색으로 */
+    padding: 8px 12px;
+    cursor: default;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+}
+/* 활성화된(선택된) 링크 스타일 */
+.tree-items a.active { 
+    background-color: #4D9DE0; /* 스크린샷의 파란색 선택 영역 */
+    color: white;
+    font-weight: 700;
+    border: 1px solid #3A81C2;
+}
+.tree-items a.active .tree-icon {
+    color: white;
+}
+/* 링크에 마우스 올렸을 때 */
+.tree-items a:hover:not(.active) {
+    background-color: #4A5A6E;
+}
+
+/* --- 6. 컨텐츠 영역 --- */
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #F5F5F5;
+}
 .erp-container {
-  max-width: 1300px;
-  margin: 40px auto;
-  padding: 30px;
-  background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    border: 1px solid #D9D9D9;
+    border-radius: 0; /* ERP 스타일은 각진 경우가 많음 */
+    padding: 20px;
+    box-shadow: none; /* 그림자 제거 */
 }
-
 .erp-header {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--primary-color);
-  text-align: center;
-  padding-bottom: 15px;
-  margin-bottom: 30px;
-  border-bottom: 2px solid var(--border-color);
+    font-size: 18px; /* 헤더 폰트 크기 조정 */
+    font-weight: 700;
+    color: #333;
+    border-bottom: 2px solid #3A81C2; /* 파란색 포인트 */
+    padding-bottom: 10px;
+    margin: 0 0 16px 0;
 }
 
-.erp-header .icon {
-  margin-right: 10px;
+/* --- 7. ContentToolbar.jsx 스타일 (신규) --- */
+.content-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F9F9F9;
+    padding: 10px;
+    border: 1px solid #E0E0E0;
+    border-bottom: none; /* 테이블과 이어지는 느낌 */
+    margin-top: 20px;
+}
+.content-toolbar .fake-btn,
+.content-toolbar .action-btn {
+    padding: 5px 10px;
+    font-size: 13px;
+    border: 1px solid #C5C5C5;
+    border-radius: 3px;
+    background-color: #FFF;
+    cursor: pointer;
+}
+.content-toolbar .fake-btn {
+    background-color: #F0F0F0;
+    color: #888;
+    cursor: default;
+}
+.content-toolbar .left-buttons,
+.content-toolbar .right-buttons {
+    display: flex;
+    gap: 6px;
+}
+.content-toolbar .action-btn.add {
+    background-color: #3A81C2;
+    color: white;
+    border-color: #2F699E;
+}
+.content-toolbar .action-btn.delete {
+    background-color: #E63E2E;
+    color: white;
+    border-color: #C03020;
 }
 
-/* --- 테이블 스타일 (StockListTable) --- */
+/* --- 8. 가짜 검색창 스타일 (신규) --- */
+.search-box {
+    background-color: #F9F9F9;
+    border: 1px solid #E0E0E0;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px; /* 테이블과의 간격 */
+}
+.search-box .search-title {
+    font-weight: 700;
+    color: #3A81C2;
+}
+.search-box .fake-select,
+.search-box .fake-input {
+    padding: 5px 8px;
+    font-size: 13px;
+    border: 1px solid #CCC;
+    border-radius: 3px;
+}
+.search-box .search-btn {
+    padding: 5px 12px;
+    font-size: 13px;
+    border: 1px solid #C5C5C5;
+    background-color: #F0F0F0;
+    cursor: pointer;
+}
+
+/* --- 9. 기존 테이블 스타일 (일부 수정) --- */
 .table-wrapper {
-    overflow-x: auto; /* 테이블이 넘칠 경우 스크롤 허용 */
+    width: 100%;
+    overflow-x: auto;
+    /* ERP 테이블은 테두리가 명확함 */
+    border-top: 2px solid #333; 
 }
-
 .erp-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px; /* 폰트 크기 조정 */
 }
-
-.erp-table th, .erp-table td {
-  padding: 12px 15px;
-  border-bottom: 1px solid var(--border-color);
-  text-align: center;
+.erp-table th,
+.erp-table td {
+    border: 1px solid #E0E0E0; /* 모든 셀에 테두리 */
+    padding: 10px 8px; /* 패딩 조정 */
+    vertical-align: middle;
+    text-align: center;
+    white-space: nowrap; /* 줄바꿈 방지 */
 }
-
 .erp-table th {
-  background-color: var(--primary-color);
-  color: white;
-  font-weight: 500;
-  text-transform: uppercase;
+    background-color: #F7F8FA;
+    font-weight: 700;
+    color: #444;
 }
-
 .erp-table tbody tr:hover {
-  background-color: var(--secondary-color);
+    background-color: #F9F9F9;
 }
+/* ... (기존 .th-id, .text-left 등은 그대로 둡니다) ... */
 
-.erp-table td.text-left {
-    text-align: left;
-}
-
-/* --- 폼 및 버튼 스타일 (StockUpdateForm) --- */
+/* --- 10. 기존 폼 스타일 (일부 수정) --- */
 .stock-form {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+    /* (기존 스타일과 동일) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
-
 .stock-input {
-  width: 60px;
-  padding: 8px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  text-align: center;
-  transition: border-color 0.2s;
+    /* (패딩, 폰트 크기 조정) */
+    width: 70px;
+    padding: 6px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    text-align: right;
 }
-
-.stock-input:focus {
-  border-color: var(--primary-color);
-  outline: none;
-}
-
 .stock-button {
-  padding: 8px 12px;
-  background-color: var(--success-color);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: background-color 0.2s;
+    /* (패딩, 폰트 크기 조정) */
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 400; /* 굵기 조절 */
+    border: 1px solid #0067b8;
+    background-color: #ffffff;
+    color: #0067b8;
+    border-radius: 3px;
+    cursor: pointer;
 }
-
 .stock-button:hover:not(:disabled) {
-  background-color: #278d46;
+    background-color: #f0f7ff;
+}
+.stock-button:disabled {
+    border-color: #ccc;
+    background-color: #f0f0f0;
+    color: #999;
+}
+/* 폼을 감싸는 박스 (스크린샷처럼 단순하게) */
+.erp-form {
+    padding: 24px 16px;
 }
 
-.stock-button:disabled {
-  background-color: #b8b8b8;
-  cursor: not-allowed;
+.form-group {
+    display: flex;
+    align-items: center; /* 라벨과 입력을 같은 줄에 배치 */
+    margin-bottom: 12px;
 }
+
+.form-group label {
+    font-weight: 700;
+    font-size: 14px;
+    width: 100px; /* 라벨 너비 고정 */
+    color: #333;
+    padding-right: 12px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select {
+    flex: 1; /* 남은 공간을 모두 차지 */
+    max-width: 400px; /* 최대 너비 제한 */
+    padding: 6px 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+/* 폼 제출 버튼 (출하 처리 등) */
+.form-submit-button {
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid #C5C5C5;
+    border-radius: 3px;
+    background-color: #3A81C2; /* 메인 파란색 */
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 16px;
+    margin-left: 100px; /* 라벨 너비만큼 들여쓰기 */
+}
+
+.form-submit-button:hover {
+    background-color: #2F699E;
+}
+
+/* (ShipmentPage, PurchaseOrderPage의 폼 스타일은 생략됨 - 필요시 추가) */

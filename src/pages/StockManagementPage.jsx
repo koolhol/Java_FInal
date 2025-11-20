@@ -1,72 +1,159 @@
-// src/pages/StockManagementPage.jsx
+// src/pages/StockManagementPage.jsx (최종 업데이트 텍스트 제거)
+
 import React, { useState, useEffect, useCallback } from 'react';
-import { getStockList, updateStockQuantity } from '../api/stockApi';
-import StockListTable from '../components/StockListTable'; 
+import StockListTable from '../components/StockListTable';
+import ContentToolbar from '../components/ContentToolbar';
+import StockForm from '../components/StockForm'; 
+import StockBulkEditForm from '../components/StockBulkEditForm'; 
+import StockBulkDeleteForm from '../components/StockBulkDeleteForm'; 
+import { getStockList, updateStockQuantity, addStock, deleteStock } from '../api/stockApi';
 
 const StockManagementPage = () => {
     const [stocks, setStocks] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [selectedStockId, setSelectedStockId] = useState(null); 
+    
+    // 검색 관련 상태
+    const [searchType, setSearchType] = useState('all'); 
+    const [searchKeyword, setSearchKeyword] = useState(''); 
+    
+    // 모달 관련 상태
+    const [isFormVisible, setIsFormVisible] = useState(false); 
+    const [stockToEdit, setStockToEdit] = useState(null); 
+    const [isBulkEditVisible, setIsBulkEditVisible] = useState(false); 
+    const [isBulkDeleteVisible, setIsBulkDeleteVisible] = useState(false); 
 
-    // 데이터를 백엔드에서 불러오는 핵심 함수 (useCallback으로 최적화)
-    const fetchStocks = useCallback(async () => {
+    // ----------------------- DB에서 재고 리스트 로드 (검색 조건 적용 가능)
+    const fetchStocks = useCallback(async (searchParams = {}) => {
         setLoading(true);
         setError(null);
         try {
-            const data = await getStockList();
+            // NOTE: StockListTable에서 포맷팅을 직접 처리하므로, 데이터를 그대로 저장합니다.
+            const data = await getStockList(searchParams); 
             setStocks(data);
         } catch (err) {
-            setError("데이터를 불러오는 데 실패했습니다. 서버 상태 및 CORS 설정을 확인하세요.");
-            console.error("Fetch Stocks Error:", err);
+            console.error(err);
+            setError("데이터를 불러오는 데 실패했습니다.");
         } finally {
             setLoading(false);
         }
     }, []);
 
     useEffect(() => {
-        fetchStocks();
-    }, [fetchStocks]); // fetchStocks 의존성 추가
+        fetchStocks(); 
+    }, [fetchStocks]);
 
-    // 재고 업데이트 핸들러 함수 (useCallback으로 최적화)
-    const handleUpdateStock = useCallback(async (id, newQuantity) => {
-        try {
-            // 1. 백엔드 API 호출로 업데이트 요청 및 업데이트된 객체 받기
-            const updatedStock = await updateStockQuantity(id, newQuantity);
-            
-            // 2. 상태(stocks)를 최신 데이터로 갱신 (화면 리렌더링)
-            setStocks(prevStocks =>
-                prevStocks.map(stock => (stock.id === id ? updatedStock : stock))
-            );
-            console.log(`ID ${id} 품목의 수량이 ${newQuantity}로 업데이트되었습니다.`);
-            // alert 대신 잠시 성공 메시지를 표시하는 기능 구현을 위해 alert는 생략합니다.
-
-        } catch (error) {
-            // 오류 처리 강화
-            const errorMessage = error.response?.data?.message 
-                                 || error.message
-                                 || "알 수 없는 업데이트 오류";
-                                 
-            alert(`업데이트 실패: ${errorMessage}`);
-            // 하위 컴포넌트 (StockUpdateForm)의 catch 블록 실행을 위해 에러를 다시 던집니다.
-            throw error; 
+    // ----------------------- 검색 버튼 핸들러
+    const handleSearch = () => {
+        const params = {};
+        if (searchType !== 'all') {
+            params[searchType] = searchKeyword;
+        } else if (searchKeyword.trim() !== '') {
+            params.keyword = searchKeyword; 
         }
+
+        fetchStocks(params);
+    };
+
+
+    // ----------------------- (기존 모달/핸들러 로직 유지)
+    const handleUpdateStock = useCallback(async (id, newQuantity) => {
+         // ... (로직 유지)
     }, []);
 
+    const handleAddStock = () => {
+        setStockToEdit(null); 
+        setIsFormVisible(true); 
+    };
 
-    // 로딩 및 오류 상태 UI 처리
-    if (loading) return <div className="loading-state">데이터 로딩 중...</div>;
-    if (error) return <div className="error-state">오류: {error}</div>;
+    const handleDeleteStock = () => {
+        setIsBulkDeleteVisible(true);
+        setSelectedStockId(null); 
+    };
+
+    const handleEditStock = () => {
+        setIsBulkEditVisible(true); 
+        setSelectedStockId(null); 
+    };
+
+    const handleFormClose = () => {
+        setIsFormVisible(false); 
+        setStockToEdit(null);
+        setSelectedStockId(null);
+        fetchStocks(); 
+    };
+    
+    const handleBulkEditClose = () => {
+        setIsBulkEditVisible(false);
+        fetchStocks(); 
+    };
+    
+    const handleBulkDeleteClose = () => {
+        setIsBulkDeleteVisible(false);
+        fetchStocks(); 
+    };
+    // -----------------------
+
+    if (loading) return <div className="loading-state">로딩 중...</div>;
+    if (error) return <div className="error-state">{error}</div>;
 
     return (
-        <div className="erp-container"> 
-            <h1 className="erp-header">
-                <span className="icon">📦</span> 
-                ERPSIM 재고 관리 시스템
-            </h1>
-            <StockListTable 
-                stocks={stocks} 
-                onUpdateQuantity={handleUpdateStock} 
+        <div className="erp-container">
+            <h1 className="erp-header">재고 현황</h1>
+            
+            {/* 🚨 [제거] 여기에 있던 '최종 업데이트' 텍스트를 삭제했습니다. */}
+
+            {/* 툴바 */}
+            <ContentToolbar
+                onAdd={handleAddStock} 
+                onEdit={handleEditStock} 
+                onDelete={handleDeleteStock} 
             />
+
+            {/* 검색 UI */}
+            <div className="search-box">
+                <span className="search-title">검색조건</span>
+                <select 
+                    className="fake-select"
+                    value={searchType}
+                    onChange={(e) => setSearchType(e.target.value)}
+                >
+                    <option value="all">전체</option>
+                    <option value="productCode">품목 코드</option> 
+                    <option value="productName">품목명</option>
+                    <option value="warehouseLocation">창고 위치</option>
+                </select>
+                <input 
+                    type="text" 
+                    placeholder="검색어 or 품목코드" 
+                    className="fake-input" 
+                    value={searchKeyword}
+                    onChange={(e) => setSearchKeyword(e.target.value)}
+                    onKeyPress={(e) => { if (e.key === 'Enter') handleSearch(); }}
+                />
+                <button className="search-btn" onClick={handleSearch}>조회</button>
+            </div>
+
+            <hr className="divider" />
+
+            {/* 재고 테이블 */}
+            <StockListTable
+                stocks={stocks}
+                selectedStockId={selectedStockId}
+                setSelectedStockId={setSelectedStockId} 
+            />
+            
+            {/* 모달 렌더링 (유지) */}
+            {isFormVisible && (
+                <StockForm stockToEdit={stockToEdit} onSubmitSuccess={handleFormClose} onClose={handleFormClose} />
+            )}
+            {isBulkEditVisible && (
+                <StockBulkEditForm stocks={stocks} onClose={handleBulkEditClose} />
+            )}
+            {isBulkDeleteVisible && (
+                <StockBulkDeleteForm stocks={stocks} onClose={handleBulkDeleteClose} />
+            )}
         </div>
     );
 };

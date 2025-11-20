@@ -1,7 +1,86 @@
-// src/components/LoginPage.jsx (파일명은 LoginPage.jsx로 대소문자 통일 권장)
+// src/components/LoginPage.jsx
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+
+// 💡 내부 CSS 객체 (const styles = { ... })
+const styles = {
+    // 전체 페이지 컨테이너 스타일 (중앙 정렬 및 배경)
+    authContainer: {
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        minHeight: '100vh',
+        backgroundColor: '#f0f2f5' 
+    },
+    // 로그인 박스 스타일
+    formBox: {
+        width: '100%',
+        maxWidth: '380px',
+        padding: '30px',
+        backgroundColor: '#ffffff',
+        borderRadius: '8px',
+        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
+        borderTop: '4px solid #0067b8' // 포인트 색상
+    },
+    header: {
+        textAlign: 'center',
+        fontSize: '24px',
+        color: '#333',
+        marginBottom: '10px',
+        fontWeight: '600',
+    },
+    subheader: {
+        textAlign: 'center',
+        color: '#777',
+        marginBottom: '25px',
+        fontSize: '14px',
+    },
+    formGroup: {
+        marginBottom: '15px',
+    },
+    label: {
+        marginBottom: '8px',
+        display: 'block',
+        fontWeight: '500',
+        fontSize: '15px',
+    },
+    input: {
+        width: '100%',
+        padding: '12px',
+        border: '1px solid #e0e0e0',
+        borderRadius: '4px',
+        fontSize: '15px',
+        boxSizing: 'border-box',
+    },
+    button: {
+        width: '100%',
+        padding: '12px',
+        fontSize: '16px',
+        fontWeight: '600',
+        border: 'none',
+        borderRadius: '4px',
+        cursor: 'pointer',
+        marginTop: '10px',
+        transition: 'background-color 0.2s',
+    },
+    // 로그인 버튼 스타일
+    primaryButton: {
+        backgroundColor: '#0067b8', 
+        color: 'white',
+    },
+    errorMessage: {
+        backgroundColor: '#ffe8e6',
+        color: '#e30000',
+        padding: '10px',
+        borderRadius: '4px',
+        marginBottom: '15px',
+        fontSize: '14px',
+        textAlign: 'center',
+        border: '1px solid #f00000',
+    },
+};
 
 function LoginPage() {
     const [username, setUsername] = useState('');
@@ -9,90 +88,74 @@ function LoginPage() {
     const [error, setError] = useState('');
     
     const navigate = useNavigate();
+    
+    // 백엔드 URL
+    const LOGIN_URL = 'http://localhost:8080/api/auth/login'; 
 
     const handleSubmit = async (e) => {
         e.preventDefault(); 
         setError(''); 
 
-        // 백엔드 로그인 API 엔드포인트 (Spring Security 설정 후 사용)
-        const LOGIN_URL = 'http://localhost:8080/api/auth/login'; 
-
         try {
-            const response = await fetch(LOGIN_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password }),
+            // 서버 통신 로직 및 withCredentials: true 적용
+            const response = await axios.post(LOGIN_URL, { username, password }, {
+                withCredentials: true // 세션 쿠키 전송
             });
 
-            if (response.ok) {
-                const data = await response.json();
-                localStorage.setItem('accessToken', data.token); 
+            if (response.status === 200) {
                 alert('로그인 성공!');
                 navigate('/'); // 메인 페이지로 이동
-            } else {
-                const errorData = await response.json();
-                setError(errorData.message || '로그인에 실패했습니다. 사용자명과 비밀번호를 확인해주세요.');
             }
         } catch (err) {
-            setError('서버 연결 중 오류가 발생했습니다.');
+            // 에러 처리 (401 Unauthorized 등)
+            const errorMessage = err.response?.data || '로그인에 실패했습니다. 관리자 ID와 비밀번호를 확인해주세요.';
+            setError(errorMessage);
             console.error('Login Error:', err);
         }
     };
 
     return (
-        <div style={styles.container}>
-            <h2 style={styles.header}>로그인</h2>
-            <form onSubmit={handleSubmit} style={styles.form}>
+        <div style={styles.authContainer}>
+            <div style={styles.formBox}>
+                <h1 style={styles.header}>ERP 재고 관리 로그인</h1>
+                <p style={styles.subheader}>관리자 ID와 비밀번호를 입력해주세요.</p>
                 
-                {error && <p style={styles.error}>{error}</p>}
+                {error && <div style={styles.errorMessage}>{error}</div>}
 
-                <div style={styles.inputGroup}>
-                    <label htmlFor="username" style={styles.label}>사용자 이름:</label>
-                    <input
-                        type="text"
-                        id="username"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        required
-                        style={styles.input}
-                    />
-                </div>
-                <div style={styles.inputGroup}>
-                    <label htmlFor="password" style={styles.label}>비밀번호:</label>
-                    <input
-                        type="password"
-                        id="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        style={styles.input}
-                    />
-                </div>
-                {/* 1. 로그인 버튼 */}
-                <button type="submit" style={styles.button}>로그인</button>
-                
-                {/* 2. 회원가입 버튼 */}
-                <button 
-                    type="button" 
-                    onClick={() => navigate('/register')} 
-                    style={{...styles.button, backgroundColor: '#6c757d', marginTop: '10px'}}
-                >
-                    회원가입
-                </button>
-            </form>
+                <form onSubmit={handleSubmit}>
+                    <div style={styles.formGroup}>
+                        <label htmlFor="username" style={styles.label}>사용자 이름</label>
+                        <input
+                            type="text"
+                            id="username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            style={styles.input}
+                            required
+                            // ❌ autoComplete 제거
+                        />
+                    </div>
+                    
+                    <div style={styles.formGroup}>
+                        <label htmlFor="password" style={styles.label}>비밀번호</label>
+                        <input
+                            type="password"
+                            id="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            style={styles.input}
+                            required
+                            // ❌ autoComplete 제거
+                        />
+                    </div>
+                    
+                    <button type="submit" style={{ ...styles.button, ...styles.primaryButton }}>
+                        로그인
+                    </button>
+                </form>
+            </div>
         </div>
     );
 }
-
-const styles = {
-    container: { maxWidth: '400px', margin: '50px auto', padding: '20px', border: '1px solid #ccc', borderRadius: '5px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' },
-    header: { textAlign: 'center', marginBottom: '20px' },
-    form: { display: 'flex', flexDirection: 'column' },
-    inputGroup: { marginBottom: '15px' },
-    label: { marginBottom: '5px', display: 'block', fontWeight: 'bold' },
-    input: { width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '4px', boxSizing: 'border-box' },
-    button: { padding: '10px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', marginTop: '10px' },
-    error: { color: 'red', textAlign: 'center', marginBottom: '10px', backgroundColor: '#fdd', padding: '10px', borderRadius: '4px' }
-};
 
 export default LoginPage;
