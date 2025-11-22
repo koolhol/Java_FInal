@@ -1,15 +1,18 @@
+// src/main/java/com/erpsim/stock/domain/Shipment.java
+
 package com.erpsim.stock.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-// ⬇️ 누락되었던 Lombok AccessLevel 임포트 추가
 import lombok.AccessLevel;
 
 @Entity
 @Getter
-// ⬇️ 수정: AccessType.PROTECTED -> AccessLevel.PROTECTED
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Setter
+@Builder // ✅ 빌더 유지
+@AllArgsConstructor // ✅ [추가] 모든 필드 생성자를 추가하여 Lombok 오류 해결
+@NoArgsConstructor(access = AccessLevel.PROTECTED) // ❌ [수정 필요] 이 부분을 제거하거나, @AllArgsConstructor로 대체
 @Table(name = "shipment")
 public class Shipment {
 
@@ -21,7 +24,7 @@ public class Shipment {
     @Column(nullable = false)
     private Long stockId;
 
-    // 출하 당시의 품목 정보
+    // 출하 당시의 품목 정보 (Service 로직에서 Stock에서 가져옴)
     @Column(nullable = false)
     private String productCode;
 
@@ -40,6 +43,19 @@ public class Shipment {
     @Column(nullable = false)
     private LocalDateTime shipmentDate;
 
+    // 거래 취소 상태 플래그
+    @Column(name = "IS_CANCELLED", nullable = false)
+    @Builder.Default
+    private boolean isCancelled = false;
+
+    // 소프트 삭제 플래그 (목록에서 숨김)
+    @Column(name = "IS_DELETED", nullable = false)
+    @Builder.Default
+    private boolean isDeleted = false;
+
+    // ❌ 기존 Builder 생성자는 @AllArgsConstructor로 대체됩니다.
+    // 기존 Builder:
+    /*
     @Builder
     public Shipment(Long stockId, String productCode, String productName, Integer shippedQuantity, String customerName, LocalDateTime shipmentDate) {
         this.stockId = stockId;
@@ -49,4 +65,5 @@ public class Shipment {
         this.customerName = customerName;
         this.shipmentDate = shipmentDate;
     }
+    */
 }

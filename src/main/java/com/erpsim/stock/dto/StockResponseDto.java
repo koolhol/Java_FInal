@@ -1,36 +1,45 @@
-// com/erpsim/stock/dto/StockResponseDto.java (전체 코드)
-
+// src/main/java/com/erpsim/stock/dto/StockResponseDto.java
 package com.erpsim.stock.dto;
 
 import com.erpsim.stock.domain.Stock;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter; // 💡 추가
 
 @Getter
-@NoArgsConstructor // Lombok을 사용하므로 기본 생성자 추가
+@Setter
+@NoArgsConstructor
 public class StockResponseDto {
+
     private Long id;
-    private String productCode;
-    private String productName;
+    private Long itemMasterId;
     private Integer quantity;
     private String warehouseLocation;
-    private String lastUpdatedDate; // ✅ String으로 변경
+
+    // 품목 마스터 정보 (StockService에서 조인하여 채움)
+    private String productCode;
+    private String productName;
+    private String modelName;
+    private String unitOfMeasure;
+
+    // Auditing Fields
+    private LocalDateTime createdDate;
+
+    // 🚨 [수정된 부분 1] 필드 이름을 엔티티와 일치시켜 'lastModifiedDate' -> 'lastUpdatedDate'로 변경
+    private LocalDateTime lastUpdatedDate;
 
     public StockResponseDto(Stock stock) {
         this.id = stock.getId();
-        this.productCode = stock.getProductCode();
-        this.productName = stock.getProductName();
+        this.itemMasterId = stock.getItemMasterId();
         this.quantity = stock.getQuantity();
-        this.warehouseLocation = stock.getWarehouseLocation() != null ? stock.getWarehouseLocation() : "N/A"; // N/A 처리
+        this.warehouseLocation = stock.getWarehouseLocation();
 
-        // ✅ 날짜를 ISO 8601 형식의 문자열로 포맷팅
-        if (stock.getLastUpdatedDate() != null) {
-            this.lastUpdatedDate = stock.getLastUpdatedDate().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-        } else {
-            this.lastUpdatedDate = "날짜 정보 없음";
-        }
+        // Auditing 필드 매핑
+        this.createdDate = stock.getCreatedDate();
+
+        // 🚨 [수정된 부분 2] 메서드 이름을 엔티티 Getter와 일치시켜 오류 해결
+        this.lastUpdatedDate = stock.getLastUpdatedDate();
     }
 }

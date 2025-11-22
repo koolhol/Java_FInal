@@ -1,18 +1,22 @@
+// src/main/java/com/erpsim/stock/dto/StockUpdateAllRequestDto.java
+
 package com.erpsim.stock.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Builder;
 import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 
 /**
- * 재고의 모든 수정 가능한 필드를 담는 DTO (수정 버튼 클릭 시 사용)
+ * 재고 전체 정보 수정 요청 DTO
  */
 @Data
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class StockUpdateAllRequestDto {
-    private String productCode;
-    private String productName;
+
+    private Long itemMasterId;
     private Integer quantity;
     private String warehouseLocation;
 }

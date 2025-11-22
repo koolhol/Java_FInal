@@ -1,93 +1,115 @@
-// src/main/java/com/erpsim/stock/service/ShipmentService.java
-
 package com.erpsim.stock.service;
 
+import com.erpsim.stock.domain.Item;
 import com.erpsim.stock.domain.Shipment;
-import com.erpsim.stock.domain.Stock;
 import com.erpsim.stock.repository.ShipmentRepository;
-import com.erpsim.stock.repository.StockRepository;
+import com.erpsim.stock.domain.Stock;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.StringUtils;
 
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
+import java.time.LocalDateTime;
 
 @Service
+@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ShipmentService {
 
     private final ShipmentRepository shipmentRepository;
-    private final StockRepository stockRepository;
+    private final ItemService itemService;
 
-    public ShipmentService(ShipmentRepository shipmentRepository, StockRepository stockRepository) {
-        this.shipmentRepository = shipmentRepository;
-        this.stockRepository = stockRepository;
+    @Autowired
+    @Lazy
+    private StockService stockService;
+
+    // -------------------------------
+    // 출하 목록 조회
+    // -------------------------------
+    public List<Shipment> findAllShipments() {
+        return shipmentRepository.findAll();
     }
 
+    // -------------------------------
+    // 단일 출하 처리
+    // -------------------------------
+    @Transactional
+    public void processShipment(Long stockId, Integer quantity, String customerName) {
+        // 재고 감소
+        Stock stock = stockService.getAndDecreaseStock(stockId, quantity);
+
+        // 품목 정보 조회
+        Item item = itemService.findItemById(stock.getItemMasterId());
+
+        // 출하 기록 생성
+        createShipmentRecord(
+                stock.getId(),
+                item.getProductCode(),
+                item.getProductName(),
+                quantity,
+                customerName
+        );
+    }
+
+    // -------------------------------
+    // 출하 취소 + 재고 복구
+    // -------------------------------
+    @Transactional
+    public void cancelShipment(Long id) {
+        Shipment shipment = shipmentRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("ID " + id + " 출하 기록을 찾을 수 없습니다."));
+
+        // 재고 복구
+        stockService.getAndIncreaseStock(shipment.getStockId(), shipment.getShippedQuantity());
+
+        // flush 후 삭제
+        shipmentRepository.flush();
+        shipmentRepository.delete(shipment);
+
+        System.out.println("출하 취소 완료: ID=" + id + ", Stock ID=" + shipment.getStockId() + ", 복구 수량=" + shipment.getShippedQuantity());
+    }
+
+    // -------------------------------
+    // 출하 기록 단순 삭제 (재고 복구 X)
+    // -------------------------------
+    @Transactional
+    public void hardDeleteShipment(Long id) {
+        if (!shipmentRepository.existsById(id)) {
+            throw new EntityNotFoundException("ID " + id + " 출하 기록을 찾을 수 없습니다. 단순 삭제 실패.");
+        }
+        shipmentRepository.deleteById(id);
+        shipmentRepository.flush();
+        System.out.println("출하 기록 삭제 완료: ID=" + id);
+    }
+
+    // -------------------------------
+    // 출하 기록 생성
+    // -------------------------------
     @Transactional
     public void createShipmentRecord(
             Long stockId,
             String productCode,
             String productName,
-            Integer shippedQuantity,
-            String customerName) {
-
-        Shipment shipment = Shipment.builder()
+            Integer shipmentQuantity,
+            String customerName
+    ) {
+        Shipment record = Shipment.builder()
                 .stockId(stockId)
                 .productCode(productCode)
                 .productName(productName)
-                .shippedQuantity(shippedQuantity)
+                .shippedQuantity(shipmentQuantity)
                 .customerName(customerName)
                 .shipmentDate(LocalDateTime.now())
                 .build();
+        shipmentRepository.save(record);
+        shipmentRepository.flush(); // ✅ flush 추가
 
-        shipmentRepository.save(shipment);
-    }
-
-    public List<Shipment> findAllShipments() {
-        return shipmentRepository.findAll();
-    }
-
-    @Transactional
-    public void processShipment(Long stockId, Integer shippedQuantity, String customerName) {
-        Optional<Stock> stockOptional = stockRepository.findById(stockId);
-
-        if (stockOptional.isEmpty()) {
-            throw new IllegalArgumentException("재고 ID (" + stockId + ")에 해당하는 품목 정보를 찾을 수 없습니다.");
-        }
-
-        Stock stock = stockOptional.get();
-
-        if (!StringUtils.hasText(stock.getProductCode()) || !StringUtils.hasText(stock.getProductName())) {
-            throw new IllegalArgumentException(
-                    "재고 ID " + stockId + "번의 품목 정보(코드/이름)가 데이터베이스에 존재하지 않습니다. Stock 테이블을 확인하세요."
-            );
-        }
-
-        if (stock.getQuantity() < shippedQuantity) {
-            throw new IllegalArgumentException(
-                    stock.getProductName() + "의 재고 수량(" + stock.getQuantity() + ")이 부족하여 " + shippedQuantity + "개를 출하할 수 없습니다."
-            );
-        }
-
-        stock.setQuantity(stock.getQuantity() - shippedQuantity);
-
-        createShipmentRecord(
-                stockId,
-                stock.getProductCode(),
-                stock.getProductName(),
-                shippedQuantity,
-                customerName
-        );
-    }
-
-    /**
-     * 🚨 신규 추가: 출하 기록을 ID로 삭제합니다.
-     */
-    @Transactional
-    public void deleteShipmentRecord(Long shipmentId) {
-        shipmentRepository.deleteById(shipmentId);
+        System.out.println("출하 기록 생성 완료: Stock ID=" + stockId +
+                ", Code=" + productCode +
+                ", 수량=" + shipmentQuantity +
+                ", 고객=" + customerName);
     }
 }
