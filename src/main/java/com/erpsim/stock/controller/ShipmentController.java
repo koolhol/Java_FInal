@@ -27,10 +27,10 @@ public class ShipmentController {
     public ResponseEntity<List<ShipmentResponseDto>> getShipmentList() {
         // ShipmentService는 isDeleted=false인 항목만 반환해야 합니다. (현재는 물리적 삭제 방식이므로 findAll만 사용)
         List<Shipment> shipmentEntities = shipmentService.findAllShipments();
-        List<ShipmentResponseDto> responseDtos = shipmentEntities.stream()
+        List<ShipmentResponseDto> responseDto = shipmentEntities.stream()
                 .map(ShipmentResponseDto::new)
                 .collect(Collectors.toList());
-        return ResponseEntity.ok(responseDtos);
+        return ResponseEntity.ok(responseDto);
     }
 
     // ---------------- POST: 출하 처리

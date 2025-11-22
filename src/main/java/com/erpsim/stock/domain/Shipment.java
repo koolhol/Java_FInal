@@ -53,17 +53,4 @@ public class Shipment {
     @Builder.Default
     private boolean isDeleted = false;
 
-    // ❌ 기존 Builder 생성자는 @AllArgsConstructor로 대체됩니다.
-    // 기존 Builder:
-    /*
-    @Builder
-    public Shipment(Long stockId, String productCode, String productName, Integer shippedQuantity, String customerName, LocalDateTime shipmentDate) {
-        this.stockId = stockId;
-        this.productCode = productCode;
-        this.productName = productName;
-        this.shippedQuantity = shippedQuantity;
-        this.customerName = customerName;
-        this.shipmentDate = shipmentDate;
-    }
-    */
 }
