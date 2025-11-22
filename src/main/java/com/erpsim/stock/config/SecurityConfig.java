@@ -1,3 +1,6 @@
+// 보안 기본 설정
+
+
 package com.erpsim.stock.config;
 
 import org.springframework.context.annotation.Bean;
@@ -41,11 +44,10 @@ public class SecurityConfig {
                 // 2. CSRF 비활성화 (REST API의 경우 일반적으로 비활성화)
                 .csrf(AbstractHttpConfigurer::disable)
 
-                // 3. 세션 관리: API 서버이므로 STATELESS가 적절하나, AuthController에서 세션 사용을 유지하기 위해 이 부분은 유지합니다.
-                // 만약 완전한 JWT 기반으로 전환한다면 STATELESS가 맞습니다.
+                // 3. 세션 관리: API 
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-                // 4. 권한 설정: 모든 요청을 인증 없이 허용 (개발 및 테스트 편의를 위해 설정)
+                // 4. 권한 설정: 모든 요청을 인증 없이 허용
                 .authorizeHttpRequests(authorize -> authorize
                         .anyRequest().permitAll()
                 );

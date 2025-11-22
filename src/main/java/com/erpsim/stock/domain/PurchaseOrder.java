@@ -1,3 +1,5 @@
+// 구매 주문서
+
 package com.erpsim.stock.domain;
 
 import jakarta.persistence.*;
@@ -29,7 +31,6 @@ public class PurchaseOrder {
     @Column(name = "quantity", nullable = false)
     private Integer quantity;
 
-    // 주문 상태: 'PENDING', 'COMPLETED' 등
     @Column(name = "status", nullable = false)
     private String status;
 

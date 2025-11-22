@@ -1,3 +1,5 @@
+//구매 주문 생성 및 목록 조회기능 제공
+
 package com.erpsim.stock.controller;
 
 import com.erpsim.stock.domain.PurchaseOrder;
@@ -26,7 +28,6 @@ public class PurchaseOrderController {
     public ResponseEntity<List<PurchaseOrderResponseDto>> getPurchaseOrders() {
         List<PurchaseOrder> orders = orderService.findAllPurchaseOrders();
 
-        // Domain 객체를 Response DTO로 변환
         List<PurchaseOrderResponseDto> response = orders.stream()
                 .map(PurchaseOrderResponseDto::new)
                 .collect(Collectors.toList());
@@ -35,20 +36,16 @@ public class PurchaseOrderController {
     }
 
     // 2. 새로운 구매 주문 생성 (POST)
-    // 🚨 @RequestBody가 올바르게 사용되어 Content-Type: application/json을 기대합니다.
     @PostMapping
     public ResponseEntity<PurchaseOrderResponseDto> createPurchaseOrder(@RequestBody PurchaseOrderRequestDto requestDto) {
-        // 유효성 검사 (필요에 따라 추가)
         if (requestDto.getSupplier() == null || requestDto.getItemName() == null || requestDto.getQuantity() == null) {
             return ResponseEntity.badRequest().build();
         }
 
         PurchaseOrder newOrder = orderService.createPurchaseOrder(requestDto);
 
-        // 생성된 Domain 객체를 Response DTO로 변환
         PurchaseOrderResponseDto response = new PurchaseOrderResponseDto(newOrder);
 
-        // HTTP 201 Created 상태와 함께 응답
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 }

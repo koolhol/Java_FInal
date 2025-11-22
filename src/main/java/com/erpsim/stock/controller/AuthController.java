@@ -1,3 +1,5 @@
+// 로그인 처리
+
 package com.erpsim.stock.controller;
 
 import com.erpsim.stock.dto.LoginRequestDto;
@@ -29,7 +31,7 @@ public class AuthController {
 
         if (isValidUser) {
             // 1. 인증 객체 (Authentication) 생성
-            // 인증된 사용자를 나타내는 객체입니다. Spring Security가 인식합니다.
+            // 인증된 사용자를 나타내는 객체. Spring Security가 인식
             Authentication authentication = new UsernamePasswordAuthenticationToken(
                     requestDto.getUsername(),
                     null,
@@ -40,7 +42,7 @@ public class AuthController {
             SecurityContextHolder.getContext().setAuthentication(authentication);
 
             // 3. SecurityContext를 세션에 저장 (JSESSIONID 발급 및 상태 유지)
-            // 이를 통해 이후 요청 시 세션에서 사용자 정보를 읽어와 인증 상태를 유지합니다.
+            // 이를 통해 이후 요청 시 세션에서 사용자 정보를 읽어와 인증 상태를 유지
             session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
                     SecurityContextHolder.getContext());
 
