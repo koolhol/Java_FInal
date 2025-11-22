@@ -1,5 +1,5 @@
 // src/components/StockBulkDeleteForm.jsx (새로운 파일 전체 코드)
-
+// 재고 일괄 삭제 폼 컴포넌트
 import React, { useState } from 'react';
 import { deleteStock } from '../api/stockApi'; 
 
@@ -95,7 +95,6 @@ const StockBulkDeleteForm = ({ stocks, onClose }) => {
                                         onChange={handleSelectAll} 
                                     />
                                 </th>
-                                <th>ID</th>
                                 <th>품목 코드</th>
                                 <th>품목명</th>
                                 <th>현재 수량</th>
@@ -112,7 +111,6 @@ const StockBulkDeleteForm = ({ stocks, onClose }) => {
                                             onChange={() => handleCheckboxChange(stock.id)}
                                         />
                                     </td>
-                                    <td>{stock.id}</td>
                                     <td>{stock.productCode}</td>
                                     <td>{stock.productName}</td>
                                     <td>{stock.quantity}</td> 

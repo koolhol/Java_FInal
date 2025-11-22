@@ -1,5 +1,5 @@
 // src/components/StockBulkEditForm.jsx (수정본)
-
+// 재고 일괄 수정 폼 컴포넌트
 import React, { useState } from 'react';
 import { updateAllStockInfo } from '../api/stockApi'; 
 
@@ -68,7 +68,6 @@ const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
                     <table className="erp-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
                             <tr style={{ position: 'sticky', top: 0, backgroundColor: '#f4f4f4' }}>
-                                <th>ID</th>
                                 <th>품목 코드</th>
                                 <th>품목명</th>
                                 <th>현재 수량</th>
@@ -78,7 +77,6 @@ const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
                         <tbody>
                             {editableStocks.map(stock => (
                                 <tr key={stock.id}>
-                                    <td>{stock.id}</td>
                                     <td>
                                         {/* 품목 코드 필드 */}
                                         <input 
@@ -108,23 +106,20 @@ const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
                                         />
                                     </td>
                                     <td>
-                                        {/* 🚨🚨🚨 수정됨: 창고 위치 필드 (readOnly + 배경색 추가) */}
                                         <input 
                                             type="text" 
                                             value={stock.warehouseLocation} 
                                             readOnly
                                             // readOnly 상태이므로 onChange는 사실상 무시됩니다.
                                             onChange={(e) => handleFieldChange(stock.id, 'warehouseLocation', e.target.value)} 
-                                            // 🚨 배경색을 회색으로 변경하고 커서 스타일 변경
                                             style={{ 
                                                 border: '1px solid #ddd', 
                                                 width: '90%',
-                                                backgroundColor: '#e9ecef', // 연한 회색 배경
-                                                cursor: 'default' // 마우스 오버 시 일반 커서 유지
+                                                backgroundColor: '#e9ecef', 
+                                                cursor: 'default'
                                             }}
                                         />
                                     </td>
-
                                 </tr>
                             ))}
                         </tbody>

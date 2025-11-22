@@ -2,198 +2,242 @@
 
 import React, { useState } from "react";
 import { getStockByProductCode, processShipment } from "../api/stockApi";
+import { getItemByProductCode } from "../api/itemApi";
 
 const ShipmentPage = () => {
-    const [rows, setRows] = useState([{ productCode: "", data: null, shipQuantity: "" }]);
+    const [rows, setRows] = useState([
+        { productCode: "", stockData: null, itemData: null, shipQuantity: "" }
+    ]);
     const [customerName, setCustomerName] = useState("");
 
-    // 품목 코드 입력 후 blur 이벤트 → API 조회
     const handleProductCodeBlur = async (index, productCode) => {
         if (!productCode) return;
 
         try {
-            const stock = await getStockByProductCode(productCode);
-            console.log("🔍 조회된 재고 정보:", stock);
+            console.log("🔎 [BLUR] 품목코드 입력:", productCode);
+
+            const item = await getItemByProductCode(productCode);
+            console.log("📦 Item Master 반환:", item);
+
+            const stockArray = await getStockByProductCode(productCode);
+            console.log("📦 Stock 반환:", stockArray);
+
+            // ★★★★★ stockData 배열 → 객체 1개로 변환 ★★★★★
+            const stock = stockArray?.length ? stockArray[0] : null;
 
             updateRow(index, {
                 ...rows[index],
-                data: stock
+                itemData: item,
+                stockData: stock,
             });
+
+            console.log("🔧 행 업데이트:", index, rows[index]);
         } catch (err) {
-            alert("해당 품목 코드의 재고가 존재하지 않습니다.");
-            updateRow(index, { productCode: "", data: null, shipQuantity: "" });
+            alert(err.message || "해당 품목 코드 정보를 찾을 수 없습니다.");
+            updateRow(index, {
+                productCode: "",
+                itemData: null,
+                stockData: null,
+                shipQuantity: ""
+            });
         }
     };
 
-    // 행 업데이트 유틸
     const updateRow = (index, newRow) => {
         const updated = [...rows];
         updated[index] = newRow;
         setRows(updated);
+        console.log("🔧 행 업데이트:", index, newRow);
     };
 
-    // 행 추가
     const addRow = () => {
-        setRows([...rows, { productCode: "", data: null, shipQuantity: "" }]);
+        setRows([
+            ...rows,
+            { productCode: "", itemData: null, stockData: null, shipQuantity: "" }
+        ]);
     };
 
-    // 행 삭제
     const deleteRow = (index) => {
-        if (rows.length === 1) return;
+        if (rows.length === 1) {
+            alert("최소한 하나의 품목은 있어야 합니다.");
+            return;
+        }
         setRows(rows.filter((_, i) => i !== index));
     };
 
-    // 출하 처리
     const handleSubmit = async () => {
+        console.log("====================================");
+        console.log("🚚 [판매 처리 버튼 클릭]");
+        console.log("현재 rows:", rows);
+        console.log("고객사:", customerName);
+        console.log("====================================");
+
         if (!customerName.trim()) {
             alert("고객사 이름을 입력해주세요.");
             return;
         }
 
+        // ★ 재고 검증 (배열 → stockData 객체 기반 처리)
+        const isQuantityInvalid = rows.some(r => {
+            const invalid =
+                r.stockData &&
+                Number(r.shipQuantity) > r.stockData.quantity;
+
+            console.log(
+                `🔍 출하 유효성 검사 | productCode=${r.productCode}, ship=${r.shipQuantity}, stock=${r.stockData?.quantity} → ${invalid}`
+            );
+
+            return invalid;
+        });
+
+        if (isQuantityInvalid) {
+            alert("출하 수량이 현재 재고를 초과할 수 없습니다.");
+            return;
+        }
+
+        // 백엔드로 보낼 데이터 생성
         const shipmentItems = rows
-            .filter(r => r.data && Number(r.shipQuantity) > 0)
+            .filter(r => r.stockData && Number(r.shipQuantity) > 0)
             .map(r => ({
-                id: r.data.id,  // stock ID는 API에서 조회된 data.id 사용
+                id: r.stockData.id,
                 quantity: Number(r.shipQuantity)
             }));
 
+        console.log("📤 백엔드에 보낼 shipmentItems:", shipmentItems);
+
         if (shipmentItems.length === 0) {
-            alert("출하할 품목을 입력하세요.");
+            alert("유효한 출하 품목 및 수량을 입력하세요.");
             return;
         }
 
         try {
             await processShipment(customerName, shipmentItems);
-            alert("출하 완료!");
+            alert("출하가 성공적으로 처리되었습니다.");
 
             // 초기화
-            setRows([{ productCode: "", data: null, shipQuantity: "" }]);
+            setRows([
+                {
+                    productCode: "",
+                    itemData: null,
+                    stockData: null,
+                    shipQuantity: ""
+                }
+            ]);
             setCustomerName("");
         } catch (error) {
+            console.error("출하 오류:", error);
             alert(error.message || "출하 처리 실패");
         }
     };
 
     return (
-        <div style={{ padding: "20px" }}>
-            <h1>📦 재고 출하</h1>
+        <div className="erp-container">
+            <h1 className="erp-header">판매 처리</h1>
 
-            {/* 고객사 입력 */}
-            <div style={{ marginBottom: "20px" }}>
-                <label>고객사 이름 :</label>
-                <input
-                    type="text"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="거래처를 입력해주세요"
-                    style={{ marginLeft: 10, width: "300px", padding: "5px" }}
-                />
+            <div className="erp-form">
+                <div className="form-group" style={{ maxWidth: "500px", paddingRight: "20px" }}>
+                    <label htmlFor="customerName">고객사 이름</label>
+                    <input
+                        id="customerName"
+                        type="text"
+                        value={customerName}
+                        onChange={(e) => setCustomerName(e.target.value)}
+                        placeholder="고객사 이름 입력"
+                    />
+                </div>
+
+                <hr style={{ margin: "20px 0", border: "none", borderTop: "1px dotted #ccc" }} />
+
+                <div className="table-wrapper">
+                    <table className="erp-table">
+                        <thead>
+                            <tr>
+                                <th style={{ width: "15%" }}>품목 코드</th>
+                                <th style={{ width: "20%" }}>품목명</th>
+                                <th style={{ width: "20%" }}>규격/단위</th>
+                                <th style={{ width: "10%" }}>현재 재고</th>
+                                <th style={{ width: "15%" }}>창고 위치</th>
+                                <th style={{ width: "15%" }}>판매 수량</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {rows.map((row, index) => (
+                                <tr key={index}>
+                                    <td>
+                                        <input
+                                            type="text"
+                                            value={row.productCode}
+                                            onChange={(e) =>
+                                                updateRow(index, {
+                                                    ...row,
+                                                    productCode: e.target.value
+                                                })
+                                            }
+                                            onBlur={() =>
+                                                handleProductCodeBlur(index, row.productCode)
+                                            }
+                                            placeholder="품목 코드 입력"
+                                            className="stock-input"
+                                            style={{ width: "90%", textAlign: "left" }}
+                                        />
+                                    </td>
+
+                                    <td className="text-left">{row.itemData?.productName || "-"}</td>
+
+                                    <td className="text-left">
+                                        {row.itemData?.spec && row.itemData?.unit
+                                            ? `${row.itemData.spec} / ${row.itemData.unit}`
+                                            : row.itemData?.spec ||
+                                              row.itemData?.unit ||
+                                              "-"}
+                                    </td>
+
+                                    <td>{row.stockData?.quantity ?? "-"}</td>
+
+                                    <td>{row.stockData?.warehouseLocation || "-"}</td>
+
+                                    <td>
+                                        <input
+                                            type="number"
+                                            min="1"
+                                            value={row.shipQuantity}
+                                            onChange={(e) =>
+                                                updateRow(index, {
+                                                    ...row,
+                                                    shipQuantity: e.target.value
+                                                })
+                                            }
+                                            className="stock-input"
+                                            style={{ width: "60%" }}
+                                        />
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+
+                <button
+                    onClick={addRow}
+                    className="stock-button"
+                    style={{
+                        backgroundColor: "#28a745",
+                        color: "white",
+                        borderColor: "#1e7e34",
+                        marginTop: "10px",
+                        fontWeight: 400
+                    }}
+                >
+                    + 행 추가
+                </button>
+
+                <div style={{ marginTop: "30px", textAlign: "left" }}>
+                    <button onClick={handleSubmit} className="form-submit-button">
+                        출하 처리 (판매 등록)
+                    </button>
+                </div>
             </div>
-
-            {/* 테이블 */}
-            <table
-                border="1"
-                width="100%"
-                style={{ borderCollapse: "collapse", tableLayout: "fixed" }}
-            >
-                <thead>
-                    <tr style={{ background: "#f4f4f4" }}>
-                        <th style={{ width: "15%" }}>품목 코드</th>
-                        <th style={{ width: "25%" }}>품목명</th>
-                        <th style={{ width: "15%" }}>현재 재고</th>
-                        <th style={{ width: "20%" }}>창고 위치</th>
-                        <th style={{ width: "15%" }}>출하 수량</th>
-                        <th style={{ width: "10%" }}>삭제</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {rows.map((row, index) => (
-                        <tr key={index}>
-                            {/* 품목 코드 입력 */}
-                            <td>
-                                <input
-                                    type="text"
-                                    value={row.productCode}
-                                    onChange={(e) =>
-                                        updateRow(index, { ...row, productCode: e.target.value })
-                                    }
-                                    onBlur={() => handleProductCodeBlur(index, row.productCode)}
-                                    placeholder="품목 코드 입력"
-                                    style={{ width: "90%", padding: "3px" }}
-                                />
-                            </td>
-
-                            {/* 자동 채움 */}
-                            <td style={{ textAlign: "center" }}>{row.data?.productName || "-"}</td>
-                            <td style={{ textAlign: "center" }}>{row.data?.quantity ?? "-"}</td>
-                            <td style={{ textAlign: "center" }}>{row.data?.warehouseLocation || "-"}</td>
-
-                            {/* 출하 수량 */}
-                            <td style={{ textAlign: "center" }}>
-                                <input
-                                    type="number"
-                                    min="1"
-                                    value={row.shipQuantity}
-                                    onChange={(e) =>
-                                        updateRow(index, { ...row, shipQuantity: e.target.value })
-                                    }
-                                    style={{ width: "60%", padding: "3px" }}
-                                />
-                            </td>
-
-                            {/* 삭제 버튼 */}
-                            <td style={{ textAlign: "center" }}>
-                                <button
-                                    onClick={() => deleteRow(index)}
-                                    style={{
-                                        background: "red",
-                                        color: "white",
-                                        border: "none",
-                                        padding: "5px 10px",
-                                        cursor: "pointer",
-                                    }}
-                                >
-                                    삭제
-                                </button>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-
-            <br />
-
-            {/* 행 추가 버튼 */}
-            <button
-                onClick={addRow}
-                style={{
-                    background: "#28a745",
-                    color: "white",
-                    padding: "8px 16px",
-                    border: "none",
-                    cursor: "pointer",
-                    marginBottom: "20px",
-                }}
-            >
-                + 행 추가
-            </button>
-
-            <br />
-
-            {/* 출하 처리 버튼 */}
-            <button
-                onClick={handleSubmit}
-                style={{
-                    background: "#007bff",
-                    color: "white",
-                    padding: "10px 20px",
-                    border: "none",
-                    cursor: "pointer",
-                }}
-            >
-                출하 처리
-            </button>
         </div>
     );
 };
