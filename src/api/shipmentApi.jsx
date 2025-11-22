@@ -18,13 +18,13 @@ export const getShipmentStatusList = async () => {
 };
 
 /**
- * 🚨 [기능 1] 출하 취소 (DELETE /api/shipments/{id}) - 재고 복구 로직 실행
- * 백엔드 ShipmentService에서 재고를 원복(증가)시켜야 합니다.
+ * 🚨 [수정] 출하 취소 (POST /api/shipments/{id}/cancel) - 재고 복구 + 기록 삭제
+ * 백엔드 ShipmentService에서 재고를 원복(증가)시킨 후 기록을 삭제합니다.
  */
 export const cancelShipment = async (id) => { 
     try {
-        // 기존 deleteShipment 함수명을 cancelShipment로 변경하여 명확하게 합니다.
-        const response = await axios.delete(`${API_BASE_URL}/shipments/${id}`);
+        // POST 요청으로 변경하고 올바른 엔드포인트 사용
+        const response = await axios.post(`${API_BASE_URL}/shipments/${id}/cancel`);
         return response.data;
     } catch (error) {
         console.error('출하 취소 실패:', error);
@@ -33,13 +33,13 @@ export const cancelShipment = async (id) => {
 };
 
 /**
- * 🚨 [기능 2] 출하 기록 삭제 (DELETE /api/shipments/delete-only/{id}) - 재고 복구 안 함
- * 새로운 엔드포인트(delete-only)가 필요하며, 백엔드에서 재고 복구 로직을 건너뛰어야 합니다.
+ * 🚨 [수정] 출하 기록 삭제 (DELETE /api/shipments/{id}) - 재고 복구 안 함
+ * 단순히 기록만 삭제하고 재고는 복구하지 않습니다.
  */
 export const removeShipmentRecord = async (id) => { 
     try {
-        // 백엔드에 재고 복구를 하지 않는 전용 엔드포인트가 필요합니다.
-        const response = await axios.delete(`${API_BASE_URL}/shipments/delete-only/${id}`);
+        // 올바른 엔드포인트 사용
+        const response = await axios.delete(`${API_BASE_URL}/shipments/${id}`);
         return response.data;
     } catch (error) {
         console.error('출하 기록 삭제 실패 (재고 복구 없음):', error);

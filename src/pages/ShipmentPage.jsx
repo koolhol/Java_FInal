@@ -22,7 +22,6 @@ const ShipmentPage = () => {
             const stockArray = await getStockByProductCode(productCode);
             console.log("📦 Stock 반환:", stockArray);
 
-            // ★★★★★ stockData 배열 → 객체 1개로 변환 ★★★★★
             const stock = stockArray?.length ? stockArray[0] : null;
 
             updateRow(index, {
@@ -53,7 +52,7 @@ const ShipmentPage = () => {
     const addRow = () => {
         setRows([
             ...rows,
-            { productCode: "", itemData: null, stockData: null, shipQuantity: "" }
+            { productCode: "", stockData: null, itemData: null, shipQuantity: "" }
         ]);
     };
 
@@ -77,7 +76,6 @@ const ShipmentPage = () => {
             return;
         }
 
-        // ★ 재고 검증 (배열 → stockData 객체 기반 처리)
         const isQuantityInvalid = rows.some(r => {
             const invalid =
                 r.stockData &&
@@ -95,7 +93,6 @@ const ShipmentPage = () => {
             return;
         }
 
-        // 백엔드로 보낼 데이터 생성
         const shipmentItems = rows
             .filter(r => r.stockData && Number(r.shipQuantity) > 0)
             .map(r => ({
@@ -114,7 +111,6 @@ const ShipmentPage = () => {
             await processShipment(customerName, shipmentItems);
             alert("출하가 성공적으로 처리되었습니다.");
 
-            // 초기화
             setRows([
                 {
                     productCode: "",
@@ -132,17 +128,17 @@ const ShipmentPage = () => {
 
     return (
         <div className="erp-container">
-            <h1 className="erp-header">판매 처리</h1>
+            <h1 className="erp-header">제품 판매</h1>
 
             <div className="erp-form">
                 <div className="form-group" style={{ maxWidth: "500px", paddingRight: "20px" }}>
-                    <label htmlFor="customerName">고객사 이름</label>
+                    <label htmlFor="customerName">고객 이름</label>
                     <input
                         id="customerName"
                         type="text"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
-                        placeholder="고객사 이름 입력"
+                        placeholder="고객 이름 입력"
                     />
                 </div>
 
@@ -158,6 +154,7 @@ const ShipmentPage = () => {
                                 <th style={{ width: "10%" }}>현재 재고</th>
                                 <th style={{ width: "15%" }}>창고 위치</th>
                                 <th style={{ width: "15%" }}>판매 수량</th>
+                                <th style={{ width: "5%" }}>삭제</th>
                             </tr>
                         </thead>
 
@@ -212,28 +209,56 @@ const ShipmentPage = () => {
                                             style={{ width: "60%" }}
                                         />
                                     </td>
+
+                                    <td>
+                                        <button
+                                            onClick={() => deleteRow(index)}
+                                            className="stock-button"
+                                            style={{
+                                                backgroundColor: "#dc3545",
+                                                color: "white",
+                                                borderColor: "#c82333",
+                                                padding: "4px 8px",
+                                                fontSize: "12px"
+                                            }}
+                                        >
+                                            삭제
+                                        </button>
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
 
-                <button
-                    onClick={addRow}
-                    className="stock-button"
-                    style={{
-                        backgroundColor: "#28a745",
-                        color: "white",
-                        borderColor: "#1e7e34",
-                        marginTop: "10px",
-                        fontWeight: 400
-                    }}
-                >
-                    + 행 추가
-                </button>
+                {/* 버튼들을 한 줄에 배치 */}
+                <div style={{ display: 'flex', gap: '10px', marginTop: '10px', alignItems: 'center' }}>
+                    <button
+                        onClick={addRow}
+                        className="stock-button"
+                        style={{
+                            backgroundColor: "#28a745",
+                            color: "white",
+                            borderColor: "#1e7e34",
+                            fontWeight: 400
+                        }}
+                    >
+                        + 행 추가
+                    </button>
 
-                <div style={{ marginTop: "30px", textAlign: "left" }}>
-                    <button onClick={handleSubmit} className="form-submit-button">
+                    <button 
+                        onClick={handleSubmit} 
+                        className="form-submit-button"
+                        style={{
+                            backgroundColor: "#007bff",
+                            color: "white",
+                            border: "none",
+                            padding: "10px 20px",
+                            borderRadius: "4px",
+                            cursor: "pointer",
+                            fontWeight: 400
+                        }}
+                    >
                         출하 처리 (판매 등록)
                     </button>
                 </div>

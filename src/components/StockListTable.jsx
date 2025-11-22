@@ -1,4 +1,4 @@
-// src/components/StockListTable.jsx
+// src/components/StockListTable.jsx (날짜 포맷팅 유지)
 
 import React from 'react';
 
@@ -6,8 +6,8 @@ import React from 'react';
 const StockListTable = ({ stocks, onEditClick }) => {
 
     /**
-    * 날짜 문자열을 한국어 사용자 친화적인 형식으로 변환합니다.
-    */
+     * 날짜 문자열을 한국어 사용자 친화적인 형식으로 변환합니다.
+     */
     const formatDate = (dateString) => {
         if (!dateString) return '정보 없음';
 
