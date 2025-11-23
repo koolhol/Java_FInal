@@ -1,7 +1,7 @@
 // src/components/StockBulkEditForm.jsx (수정본)
 // 재고 일괄 수정 폼 컴포넌트
 import React, { useState } from 'react';
-import { updateAllStockInfo } from '../api/stockApi'; 
+import { updateAllStockInfo } from '../../api/stockApi'; 
 
 const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
     

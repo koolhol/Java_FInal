@@ -148,8 +148,8 @@ const ShipmentPage = () => {
                     <table className="erp-table">
                         <thead>
                             <tr>
-                                <th style={{ width: "15%" }}>품목 코드</th>
-                                <th style={{ width: "20%" }}>품목명</th>
+                                <th style={{ width: "15%" }}>제품 코드</th>
+                                <th style={{ width: "20%" }}>제품명</th>
                                 <th style={{ width: "20%" }}>규격/단위</th>
                                 <th style={{ width: "10%" }}>현재 재고</th>
                                 <th style={{ width: "15%" }}>창고 위치</th>
@@ -174,7 +174,7 @@ const ShipmentPage = () => {
                                             onBlur={() =>
                                                 handleProductCodeBlur(index, row.productCode)
                                             }
-                                            placeholder="품목 코드 입력"
+                                            placeholder="제품 코드 입력"
                                             className="stock-input"
                                             style={{ width: "90%", textAlign: "left" }}
                                         />

@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 // 재고 API
-import { addStock, updateAllStockInfo } from '../api/stockApi';
+import { addStock, updateAllStockInfo } from '../../api/stockApi';
 // 품목 마스터 API (자동 채움에 사용)
-import { getItemByProductCode } from '../api/itemApi';
+import { getItemByProductCode } from '../../api/itemApi';
 
 // ✅ 인라인 스타일 객체 정의
 const modalOverlayStyle = {
@@ -191,6 +191,7 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                             name="productCode"
                             value={form.productCode}
                             onChange={handleFormChange}
+                            placeholder="상품 코드를 입력해주세요"
                             onBlur={handleProductCodeBlur} // 🚨 품목 정보 조회 트리거
                             readOnly={isEditMode || isLoading} // 수정 모드에서는 코드 변경 불가
                             required
@@ -207,7 +208,7 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                             value={form.productName}
                             onChange={handleFormChange}
                             readOnly={true} // 읽기 전용
-                            placeholder="상품 코드 조회 시 자동 입력"
+
                             required
                             className="fake-input"
                         />
@@ -230,17 +231,20 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                     {/* 창고 위치 (자동 채움 / 읽기 전용) */}
                     <div className="form-group">
                         <label>창고 위치:</label>
-                        <input
-                            type="text"
+                        <select
                             name="warehouseLocation"
                             value={form.warehouseLocation}
                             onChange={handleFormChange}
-                            readOnly={true} // 읽기 전용
-                            placeholder="상품 코드 조회 시 자동 입력"
                             required
                             className="fake-input"
-                        />
+                        >
+                            <option value="">창고 선택</option>
+                            <option value="A">창고 A</option>
+                            <option value="B">창고 B</option>
+                            <option value="C">창고 C</option> {/* 필요 시 추가 */}
+                        </select>
                     </div>
+
 
                     <button
                         type="submit"

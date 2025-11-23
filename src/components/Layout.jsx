@@ -22,10 +22,6 @@ const Layout = () => {
                     <span className="year-select">2025년 ▾</span>
                 </div>
                 <div className="header-utils">
-                    <span>최 강 한 화</span>
-                    <span>⚙️</span>
-                    <span>❓</span>
-
                     {/* 로그아웃 버튼 */}
                     <button 
                         onClick={handleLogout} 
@@ -46,7 +42,7 @@ const Layout = () => {
                     </li>
                     <li className="fake-btn">
                         <div className="toolbar-icon">📦</div>
-                        <span>품목/관리</span>
+                        <span>제품 관리</span>
                     </li>
                     <li className="fake-btn">
                         <div className="toolbar-icon">📈</div>
@@ -84,12 +80,19 @@ const Layout = () => {
 
                         {/* 🔵 재고/생산 (원래 구조 유지) */}
                         <li className="tree-category active">
-                            <span>📁 재고/생산</span>
+                            <span>📁 제품 재고/관리</span>
                             <ul className="tree-items">
                                 {/* NavLink에 to 속성이 없는 것 수정: /product-code 경로로 연결 가정 */}
+                                <li>
+                                <NavLink to="/product-price-list">
+                                    <span className="tree-icon">📄</span> 품목 단가표
+                                </NavLink>
+                                </li>
+                                <li>
                                 <NavLink to="/product-code">
                                     <span className="tree-icon">📄</span> 제품 코드관리
                                 </NavLink>
+                                </li>
                                 <li>
                                     <NavLink to="/" end>
                                         <span className="tree-icon">📄</span> 제품 재고 현황
@@ -107,38 +110,26 @@ const Layout = () => {
                                 </li>
                                 <li>
                                     <NavLink to="/purchase-order">
-                                        <span className="tree-icon">📄</span>  주문서
+                                        <span className="tree-icon">📄</span> 발주서 관리
                                     </NavLink>
                                 </li>
                             </ul>
                         </li>
-                        
-                        {/* 🔴 품목 코드 (원래 구조 유지) */}
-                        <li className="tree-category active">
-                            <span>📁 품목 코드</span>
-                            <ul className="tree-items">
-                                <li>
-                                    {/* 원래 비어있던 li 요소 유지 */}
-                                </li>
-                            </ul>
-                        </li>
 
-                        {/* 🔴 창고 (원래 구조 유지) */}
                         <li className="tree-category active">
-                            <span>📁 창고</span>
+                            <span>📁 고객관리</span>
                             <ul className="tree-items">
                                 <li>
                                     {/* 원래 비어있던 li 요소 유지 */}
                                 </li>
                             </ul>
                         </li>
-                        
-                        {/* 금융/회계 (원래 구조 유지) */}
-                        <li className="tree-category">
-                            <span>📁 금융/회계</span>
+                        <li className="tree-category active">
+                            <span>📁 환경설정</span>
                             <ul className="tree-items">
-                                <li className="fake-item"><span className="tree-icon">📄</span>신용카드</li>
-                                <li className="fake-item"><span className="tree-icon">📄</span>거래처원장</li>
+                                <li>
+                                    {/* 원래 비어있던 li 요소 유지 */}
+                                </li>
                             </ul>
                         </li>
                     </ul>

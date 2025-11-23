@@ -3,10 +3,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { getItemList } from '../api/itemApi'; 
 import ContentToolbar from '../components/ContentToolbar';
-import ItemForm from '../components/ItemForm';
-import ItemTable from '../components/ItemTable';
-import ItemBulkEditForm from '../components/ItemBulkEditForm';
-import ItemBulkDeleteForm from '../components/ItemBulkDeleteForm';
+import ItemForm from '../components/Item/ItemForm';
+import ItemTable from '../components/Item/ItemTable';
+import ItemBulkEditForm from '../components/Item/ItemBulkEditForm';
+import ItemBulkDeleteForm from '../components/Item/ItemBulkDeleteForm';
 
 const ItemManagementPage = () => {
     const [items, setItems] = useState([]); 
@@ -121,7 +121,7 @@ const ItemManagementPage = () => {
 
     return (
         <div className="erp-container">
-            <h1 className="erp-header">품목 코드 관리</h1>
+            <h1 className="erp-header">제품 코드 관리</h1>
             
             <ContentToolbar
                 onAdd={handleAdd} 
@@ -138,12 +138,12 @@ const ItemManagementPage = () => {
                     onChange={(e) => setSearchType(e.target.value)}
                 >
                     <option value="all">전체</option>
-                    <option value="productCode">품목 코드</option>
-                    <option value="productName">품목명</option>
+                    <option value="productCode">제품 코드</option>
+                    <option value="productName">제품명</option>
                 </select>
                 <input
                     type="text"
-                    placeholder="검색어 or 품목코드"
+                    placeholder="검색어 or 제품코드"
                     className="fake-input"
                     value={searchKeyword}
                     onChange={(e) => setSearchKeyword(e.target.value)}

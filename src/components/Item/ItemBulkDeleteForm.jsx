@@ -1,7 +1,7 @@
 // src/components/ItemBulkDeleteForm.jsx
 
 import React, { useState } from 'react';
-import { deleteItem } from '../api/itemApi'; 
+import { deleteItem } from '../../api/itemApi'; 
 
 const ItemBulkDeleteForm = ({ items, onClose }) => {
     const [selectedCodes, setSelectedCodes] = useState(new Set());
@@ -91,8 +91,6 @@ const ItemBulkDeleteForm = ({ items, onClose }) => {
                                 <th>품목 코드</th>
                                 <th>품목명</th>
                                 <th>규격/모델</th>
-                                <th>단위</th>
-                                <th>창고 위치</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -108,8 +106,6 @@ const ItemBulkDeleteForm = ({ items, onClose }) => {
                                     <td>{item.productCode}</td>
                                     <td>{item.productName}</td>
                                     <td>{item.spec || '-'}</td>
-                                    <td>{item.unit}</td>
-                                    <td>{item.baseWarehouse}</td>
                                 </tr>
                             ))}
                         </tbody>

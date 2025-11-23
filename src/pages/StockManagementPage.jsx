@@ -1,11 +1,11 @@
 // src/pages/StockManagementPage.jsx
 
 import React, { useState, useEffect, useCallback } from 'react';
-import StockListTable from '../components/StockListTable.jsx';
+import StockListTable from '../components/Stock/StockListTable.jsx';
 import ContentToolbar from '../components/ContentToolbar';
-import StockForm from '../components/StockForm';
-import StockBulkEditForm from '../components/StockBulkEditForm';
-import StockBulkDeleteForm from '../components/StockBulkDeleteForm';
+import StockForm from '../components/Stock/StockForm.jsx';
+import StockBulkEditForm from '../components/Stock/StockBulkEditForm.jsx';
+import StockBulkDeleteForm from '../components/Stock/StockBulkDeleteForm.jsx';
 import { getStockList, addStock, deleteStock, cancelShipment } from '../api/stockApi';
 
 const StockManagementPage = () => {
@@ -92,7 +92,7 @@ const StockManagementPage = () => {
 
     return (
         <div className="erp-container">
-            <h1 className="erp-header">재고 현황</h1>
+            <h1 className="erp-header">제품 재고 현황</h1>
 
             <ContentToolbar
                 onAdd={handleAddStock}
@@ -104,13 +104,13 @@ const StockManagementPage = () => {
                 <span className="search-title">검색조건</span>
                 <select className="fake-select" value={searchType} onChange={(e) => setSearchType(e.target.value)}>
                     <option value="all">전체</option>
-                    <option value="productCode">품목 코드</option>
-                    <option value="productName">품목명</option>
+                    <option value="productCode">제품명 코드</option>
+                    <option value="productName">제품명</option>
                     <option value="warehouseLocation">창고 위치</option>
                 </select>
                 <input
                     type="text"
-                    placeholder="검색어 or 품목코드"
+                    placeholder="검색어 or 제품코드"
                     className="fake-input"
                     value={searchKeyword}
                     onChange={(e) => setSearchKeyword(e.target.value)}

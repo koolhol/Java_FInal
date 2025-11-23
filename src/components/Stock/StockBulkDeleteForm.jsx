@@ -1,7 +1,7 @@
 // src/components/StockBulkDeleteForm.jsx (새로운 파일 전체 코드)
 // 재고 일괄 삭제 폼 컴포넌트
 import React, { useState } from 'react';
-import { deleteStock } from '../api/stockApi'; 
+import { deleteStock } from '../../api/stockApi'; 
 
 const StockBulkDeleteForm = ({ stocks, onClose }) => {
     // 삭제할 ID 목록을 저장하는 상태

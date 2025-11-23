@@ -1,10 +1,9 @@
-// src/api/itemApi.js (DB 연결 로직으로 수정)
+// src/api/itemApi.js
 
 import axios from 'axios';
 
 // 🚨 백엔드 서버의 기본 URL (개발 환경에 따라 변경 필요)
 const API_BASE_URL = 'http://localhost:8080/api/item'; 
-
 
 /**
  * 모든 품목 목록을 조회합니다. (GET 요청)
@@ -31,15 +30,13 @@ export const getItemList = async (searchParams = {}) => {
  */
 export const getItemByProductCode = async (productCode) => {
     try {
-        // 백엔드 엔드포인트: GET /api/item/code/{productCode}
         const response = await axios.get(`${API_BASE_URL}/code/${productCode}`);
         return response.data; 
     } catch (error) {
         console.error("품목 코드 조회 실패:", error);
         throw new Error(error.response?.data?.message || "해당 상품 코드를 찾을 수 없습니다.");
     }
-}
-
+};
 
 /**
  * 새 품목을 추가합니다. (POST 요청)
@@ -63,7 +60,6 @@ export const addItem = async (newItem) => {
  */
 export const updateItem = async (updatedItem) => {
     try {
-        // 백엔드 엔드포인트: PUT /api/item/{productCode}
         const response = await axios.put(`${API_BASE_URL}/${updatedItem.productCode}`, updatedItem);
         return response.data;
     } catch (error) {
@@ -79,11 +75,25 @@ export const updateItem = async (updatedItem) => {
  */
 export const deleteItem = async (productCode) => {
     try {
-        // 백엔드 엔드포인트: DELETE /api/item/{productCode}
         await axios.delete(`${API_BASE_URL}/${productCode}`);
         return productCode;
     } catch (error) {
         console.error("품목 삭제 실패:", error);
         throw new Error(error.response?.data?.message || "품목 삭제 중 서버 오류가 발생했습니다.");
+    }
+};
+
+/**
+ * 품목 단가표 조회 (GET 요청)
+ * @returns {Promise<Array>} 품목 단가 목록
+ */
+export const getItemPriceList = async () => {
+    try {
+        // 백엔드 엔드포인트: GET /api/item/price-list
+        const response = await axios.get(`${API_BASE_URL}/price-list`);
+        return response.data;
+    } catch (error) {
+        console.error("품목 단가표 조회 실패:", error);
+        throw new Error(error.response?.data?.message || "품목 단가표를 불러오는 중 오류가 발생했습니다.");
     }
 };

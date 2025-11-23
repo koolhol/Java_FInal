@@ -1,7 +1,7 @@
 // src/components/ItemBulkEditForm.jsx
 
 import React, { useState } from 'react';
-import { updateItem } from '../api/itemApi'; 
+import { updateItem } from '../../api/itemApi'; 
 
 const ItemBulkEditForm = ({ items: initialItems, onClose }) => {
     
@@ -64,9 +64,7 @@ const ItemBulkEditForm = ({ items: initialItems, onClose }) => {
                             <tr style={{ position: 'sticky', top: 0, backgroundColor: '#f4f4f4' }}>
                                 <th>품목 코드</th>
                                 <th>품목명</th>
-                                <th>규격/모델</th>
-                                <th>단위</th>
-                                <th>창고 위치</th>
+                                <th>모델명</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -95,24 +93,6 @@ const ItemBulkEditForm = ({ items: initialItems, onClose }) => {
                                             onChange={(e) => handleFieldChange(item.productCode, 'spec', e.target.value)}
                                             style={{ border: '1px solid #ddd', width: '90%' }}
                                         />
-                                    </td>
-                                    <td>
-                                        <input 
-                                            type="text" 
-                                            value={item.unit} 
-                                            onChange={(e) => handleFieldChange(item.productCode, 'unit', e.target.value)}
-                                            style={{ border: '1px solid #ddd', width: '90%' }}
-                                        />
-                                    </td>
-                                    <td>
-                                        <select 
-                                            value={item.baseWarehouse} 
-                                            onChange={(e) => handleFieldChange(item.productCode, 'baseWarehouse', e.target.value)}
-                                            style={{ border: '1px solid #ddd', width: '90%' }}
-                                        >
-                                            <option value="WH100">메인 창고 (A)</option>
-                                            <option value="WH200">서브 창고 (B)</option>
-                                        </select>
                                     </td>
                                 </tr>
                             ))}
