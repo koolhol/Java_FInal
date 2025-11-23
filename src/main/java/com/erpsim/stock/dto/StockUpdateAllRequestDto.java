@@ -1,5 +1,3 @@
-// src/main/java/com/erpsim/stock/dto/StockUpdateAllRequestDto.java
-
 package com.erpsim.stock.dto;
 
 import lombok.Data;
@@ -16,7 +14,9 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class StockUpdateAllRequestDto {
 
-    private Long itemMasterId;
+    // *** 수정 완료: itemMasterId (Long) -> productCode (String) ***
+    private String productCode;
+
     private Integer quantity;
     private String warehouseLocation;
 }

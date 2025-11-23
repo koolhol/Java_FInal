@@ -1,6 +1,3 @@
-//출하 처리 요청
-
-
 package com.erpsim.stock.controller;
 
 import com.erpsim.stock.domain.Stock;
@@ -25,8 +22,11 @@ public class StockController {
 
     // --- 1. 재고 등록/추가 (POST) - Upsert
     @PostMapping
-    public ResponseEntity<StockResponseDto> addStock(@RequestBody StockUpsertRequestDto requestDto) {
-        Stock savedStock = stockService.saveOrAddStock(requestDto);
+    // *** 29번째 줄 수정 완료 ***
+    // 메서드 이름: saveOrAddStock -> registerOrUpdateStock
+    // DTO 타입: StockUpsertRequestDto -> StockRequestDto (일관성 유지를 위해)
+    public ResponseEntity<StockResponseDto> addStock(@RequestBody StockRequestDto requestDto) {
+        Stock savedStock = stockService.registerOrUpdateStock(requestDto);
         return new ResponseEntity<>(new StockResponseDto(savedStock), HttpStatus.CREATED);
     }
 

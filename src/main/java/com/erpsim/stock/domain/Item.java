@@ -1,11 +1,7 @@
-// src/main/java/com/erpsim/stock/domain/Item.java
-
-package com.erpsim.stock.domain; // 🚨 이 경로가 정확해야 합니다.
+package com.erpsim.stock.domain;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor; // 테스트 및 편의를 위해 추가
+import lombok.*;
 
 @Entity
 @Table(name = "item_master")
@@ -15,21 +11,27 @@ import lombok.AllArgsConstructor; // 테스트 및 편의를 위해 추가
 public class Item {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // DB 내부 식별자
-
-    @Column(unique = true, nullable = false, length = 50)
-    private String productCode; // 품목 코드 (유니크)
+    @Column(name = "product_code", length = 50)
+    private String productCode; // PK로 사용
 
     @Column(nullable = false, length = 100)
-    private String productName; // 품목명
+    private String productName;
 
     @Column(length = 200)
-    private String spec; // 규격/모델
+    private String spec;
 
     @Column(nullable = false, length = 10)
-    private String unit; // 단위
+    private String unit;
 
     @Column(nullable = false, length = 10)
-    private String baseWarehouse; // 기본 출고 창고
+    private String baseWarehouse;
+
+    @Column(length = 50)
+    private String brand;
+
+    @Column(nullable = false)
+    private Double costPrice;
+
+    @Column(nullable = false)
+    private Double salePrice;
 }
