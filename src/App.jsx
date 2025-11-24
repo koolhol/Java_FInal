@@ -29,8 +29,11 @@ function App() {
                 {/* 보호된 관리자 영역 */}
                 <Route element={<AuthGuard />}>
                     <Route path="/" element={<Layout />}>
-                        {/* 재고 현황 */}
+                        
+                        {/* 🚨 핵심 수정: /stock 경로 추가 */}
+                        {/* 재고 현황 페이지는 기본 경로(/)와 /stock 경로 모두에서 접근 가능하도록 설정 */}
                         <Route index element={<StockManagementPage />} />
+                        <Route path="stock" element={<StockManagementPage />} /> 
 
                         {/* 재고 출하 / 출하 현황 */}
                         <Route path="shipment" element={<ShipmentPage />} />

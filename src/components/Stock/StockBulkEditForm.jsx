@@ -68,8 +68,8 @@ const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
                     <table className="erp-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
                             <tr style={{ position: 'sticky', top: 0, backgroundColor: '#f4f4f4' }}>
-                                <th>품목 코드</th>
-                                <th>품목명</th>
+                                <th>제품 코드</th>
+                                <th>제품명</th>
                                 <th>현재 수량</th>
                                 <th>창고 위치</th>
                             </tr>
@@ -78,7 +78,7 @@ const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
                             {editableStocks.map(stock => (
                                 <tr key={stock.id}>
                                     <td>
-                                        {/* 품목 코드 필드 */}
+                                        {/* 제품 코드 필드 */}
                                         <input 
                                             type="text" 
                                             value={stock.productCode} 
@@ -87,7 +87,7 @@ const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
                                         />
                                     </td>
                                     <td>
-                                        {/* 품목명 필드 */}
+                                        {/* 제품명 필드 */}
                                         <input 
                                             type="text" 
                                             value={stock.productName} 

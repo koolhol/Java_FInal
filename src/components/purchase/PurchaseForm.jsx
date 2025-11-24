@@ -34,7 +34,7 @@ function PurchaseForm({ onCreateOrder }) {
             const item = await getItemByProductCode(productCode);
             updateRow(index, { ...rows[index], itemData: item });
         } catch (err) {
-            alert("품목 코드를 찾을 수 없습니다.");
+            alert("제품 코드를 찾을 수 없습니다.");
             updateRow(index, { productCode: "", itemData: null, orderQuantity: "", warehouse: "" });
         }
     };
@@ -50,7 +50,7 @@ function PurchaseForm({ onCreateOrder }) {
             }));
 
         if (validOrders.length === 0) {
-            alert("올바른 품목과 수량을 입력하세요.");
+            alert("올바른 제품과 수량을 입력하세요.");
             return;
         }
 
@@ -68,8 +68,8 @@ function PurchaseForm({ onCreateOrder }) {
             <table className="erp-table">
                 <thead>
                     <tr>
-                        <th>품목 코드</th>
-                        <th>품목명</th>
+                        <th>제품 코드</th>
+                        <th>제품명</th>
                         <th>규격/단위</th>
                         <th>창고</th>
                         <th>수량</th>

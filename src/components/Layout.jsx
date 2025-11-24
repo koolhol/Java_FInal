@@ -41,6 +41,10 @@ const Layout = () => {
                         <span>기초정보</span>
                     </li>
                     <li className="fake-btn">
+                        <div className="toolbar-icon">📄</div>
+                        <span>제품 단가표</span>
+                    </li>
+                    <li className="fake-btn">
                         <div className="toolbar-icon">📦</div>
                         <span>제품 관리</span>
                     </li>
@@ -70,7 +74,7 @@ const Layout = () => {
                             <span>📁 기초정보</span>
                             <ul className="tree-items">
                                 <NavLink to="/item-management">
-                                    <span className="tree-icon">📄</span> 품목 코드 등록
+                                    <span className="tree-icon">📄</span> 제품 코드 등록
                                 </NavLink> 
                                 <li className="fake-item"><span className="tree-icon">📄</span>거래처</li>
                                 <li className="fake-item"><span className="tree-icon">📄</span>품목</li>
@@ -85,7 +89,7 @@ const Layout = () => {
                                 {/* NavLink에 to 속성이 없는 것 수정: /product-code 경로로 연결 가정 */}
                                 <li>
                                 <NavLink to="/product-price-list">
-                                    <span className="tree-icon">📄</span> 품목 단가표
+                                    <span className="tree-icon">📄</span> 제품 단가표
                                 </NavLink>
                                 </li>
                                 <li>

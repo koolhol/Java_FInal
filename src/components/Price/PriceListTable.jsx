@@ -25,7 +25,7 @@ function PriceListTable() {
 
     return (
         <div className="table-wrapper">
-            <h3>품목 단가표</h3>
+            <h3>제품 단가표</h3>
             <table className="erp-table">
                 <thead>
                     <tr>

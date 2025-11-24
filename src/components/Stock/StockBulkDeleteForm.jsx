@@ -95,8 +95,8 @@ const StockBulkDeleteForm = ({ stocks, onClose }) => {
                                         onChange={handleSelectAll} 
                                     />
                                 </th>
-                                <th>품목 코드</th>
-                                <th>품목명</th>
+                                <th>제품 코드</th>
+                                <th>제품명</th>
                                 <th>현재 수량</th>
                                 <th>창고 위치</th>
                             </tr>

@@ -45,9 +45,10 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
 
     // itemMasterId를 null로 초기화하여 신규 등록 시 유효성 검사 기준으로 사용
     const [form, setForm] = useState({
-        itemMasterId: null, // 재고 등록 API (addStock) 호출 시 사용될 필수 값
+        itemMasterId: null, // 재고 등록 API (addStock) 호출 시 사용될 필수 값 (현재는 productCode로 대체되어 사용됨)
         productCode: '',
         productName: '',
+        brand: '', 
         quantity: 0,
         warehouseLocation: ''
     });
@@ -62,12 +63,13 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                 itemMasterId: stockToEdit.itemMasterId || null,
                 productCode: stockToEdit.productCode || '',
                 productName: stockToEdit.productName || '',
+                brand: stockToEdit.brand || '', 
                 quantity: stockToEdit.quantity || 0,
                 warehouseLocation: stockToEdit.warehouseLocation || ''
             });
         } else {
             // 신규 등록 모드일 때는 폼 초기화
-            setForm({ itemMasterId: null, productCode: '', productName: '', quantity: 0, warehouseLocation: '' });
+            setForm({ itemMasterId: null, productCode: '', productName: '', brand: '', quantity: 0, warehouseLocation: '' }); 
         }
     }, [isEditMode, stockToEdit]);
 
@@ -88,10 +90,11 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
         // 이미 itemMasterId가 있고 코드가 동일하면 재조회하지 않음
         if (form.itemMasterId && form.productCode === code) return;
 
-        // 품목 코드가 변경되었으므로 초기화
+        // 품목 코드가 변경되었으므로 관련 필드 초기화
         setForm(prev => ({
             ...prev,
             productName: '',
+            brand: '', 
             warehouseLocation: '',
             itemMasterId: null,
         }));
@@ -101,14 +104,35 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
         try {
             // itemApi를 통해 품목 정보 조회 (productCode 기준)
             const item = await getItemByProductCode(code);
+            
+            // ItemResponseDto에서 ID 필드를 'id'로 받았다고 가정합니다.
+            // Item 엔티티가 productCode를 PK로 사용하므로, id 필드 값은 productCode와 같아야 합니다.
+            const masterId = item.id; 
+            
+            if (!masterId) {
+                 // productCode를 PK로 사용하므로, item.productCode를 다시 확인
+                 const productAsId = item.productCode;
+                 if (!productAsId) {
+                     throw new Error("품목 정보는 찾았으나, Item Master ID (productCode)가 누락되었습니다.");
+                 }
+                 setForm(prev => ({
+                     ...prev,
+                     productName: item.productName,
+                     brand: item.brand, 
+                     warehouseLocation: item.baseWarehouse,
+                     itemMasterId: productAsId // productCode를 ID로 간주하여 저장
+                 }));
+                 return;
+            }
 
-            // ✅ 조회 성공 시, itemMasterId(item.id), 품목명, 창고 위치 자동 채움
+            // ✅ 조회 성공 시, itemMasterId(masterId), 품목명, 브랜드, 창고 위치 자동 채움
             setForm(prev => ({
                 ...prev,
                 productName: item.productName,
+                brand: item.brand, 
                 // 응답 필드명이 baseWarehouse라고 가정합니다.
                 warehouseLocation: item.baseWarehouse,
-                itemMasterId: item.id // ⬅️ 재고 등록에 사용할 Item ID
+                itemMasterId: masterId // ⬅️ 재고 등록에 사용할 Item ID 설정
             }));
 
         } catch (err) {
@@ -118,6 +142,7 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                 ...prev,
                 productCode: '',
                 productName: '',
+                brand: '', 
                 warehouseLocation: '',
                 itemMasterId: null,
                 quantity: 0
@@ -151,12 +176,13 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                 await updateAllStockInfo(stockToEdit.id, form);
                 alert('재고 정보가 성공적으로 수정되었습니다.');
             } else {
-                // 신규 등록 모드: itemId 기반으로 등록
+                // 🚨 신규 등록 모드 수정: itemMasterId 대신 productCode를 직접 전달 🚨
+                // 백엔드 Item 엔티티가 productCode를 PK로 사용하므로,
+                // 백엔드가 재고를 등록하기 위해 필요한 'productCode'를 명시적으로 보냅니다.
                 const newStockPayload = {
-                    itemMasterId: form.itemMasterId, // ⬅️ API가 요구하는 item id
+                    productCode: form.productCode, // ⬅️ productCode를 필수 식별자로 사용
                     quantity: form.quantity,
                     warehouseLocation: form.warehouseLocation,
-                    // productCode, productName은 백엔드에서 itemMasterId로 조회하여 처리할 것이라고 가정합니다.
                 };
                 await addStock(newStockPayload);
                 alert('새 재고가 성공적으로 등록되었습니다.');
@@ -185,7 +211,7 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
 
                     {/* 상품 코드 입력 (onBlur로 자동 채움) */}
                     <div className="form-group">
-                        <label>품목 코드:</label>
+                        <label>제품 코드:</label>
                         <input
                             type="text"
                             name="productCode"
@@ -199,17 +225,29 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                         />
                     </div>
 
-                    {/* 품목명 (자동 채움 / 읽기 전용) */}
+                    {/* 제품명 (자동 채움 / 읽기 전용) */}
                     <div className="form-group">
-                        <label>품목명:</label>
+                        <label>제품명:</label>
                         <input
                             type="text"
                             name="productName"
                             value={form.productName}
                             onChange={handleFormChange}
                             readOnly={true} // 읽기 전용
-
                             required
+                            className="fake-input"
+                        />
+                    </div>
+                    
+                    {/* 🚨 브랜드명 (자동 채움 / 읽기 전용) */}
+                    <div className="form-group">
+                        <label>브랜드:</label>
+                        <input
+                            type="text"
+                            name="brand"
+                            value={form.brand}
+                            onChange={handleFormChange}
+                            readOnly={true} // 읽기 전용
                             className="fake-input"
                         />
                     </div>

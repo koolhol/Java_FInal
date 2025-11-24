@@ -45,10 +45,12 @@ const StockListTable = ({ stocks, onEditClick }) => {
             <table className="erp-table">
                 <thead>
                     <tr>
-                        <th>품목 코드</th>
-                        <th>품목명</th>
+                        <th>제품 코드</th>
+                        {/* 🚨 추가된 컬럼: 브랜드 */}
+                        <th>브랜드</th> 
+                        <th>제품명</th>
                         <th>현재 수량</th>
-                        <th>상품 위치</th>
+                        <th>제품 위치</th>
                         <th>최종 업데이트</th>
                         <th>수정</th>
                     </tr>
@@ -57,6 +59,7 @@ const StockListTable = ({ stocks, onEditClick }) => {
                     {stocks.map(stock => (
                         <tr key={stock.id}>
                             <td>{stock.productCode}</td>
+                            <td>{stock.brand || '-'}</td>
                             <td>{stock.productName}</td>
                             <td>{stock.quantity}</td>
                             <td>{stock.warehouseLocation}</td>
@@ -66,7 +69,7 @@ const StockListTable = ({ stocks, onEditClick }) => {
                                     className="edit-row-btn"
                                     onClick={(e) => {
                                         e.stopPropagation(); // 행 클릭 이벤트 방지
-                                        onEditClick(stock);    // 상위에서 편집 로직 실행
+                                        onEditClick(stock); // 상위에서 편집 로직 실행
                                     }}
                                 >
                                     수정

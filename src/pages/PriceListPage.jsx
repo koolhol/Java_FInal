@@ -6,7 +6,7 @@ import PriceListTable from '../components/Price/PriceListTable.jsx';
 function PriceListPage() {
     return (
         <div className="erp-container">
-            <h1>품목 단가표</h1>
+            <h1>제품 단가표</h1>
             <PriceListTable />
         </div>
     );
