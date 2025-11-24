@@ -1,15 +1,11 @@
 // src/pages/ShipmentPage.jsx
 
 import React, { useState } from "react";
-// 🚨 추가: 페이지 이동을 위해 useNavigate import 
 import { useNavigate } from "react-router-dom"; 
-// stockApi에 processShipment, getStockByProductCode가 정의되어 있다고 가정
 import { getStockByProductCode, processShipment } from "../api/stockApi"; 
-// 🚨 itemApi에서 getItemByProductCode를 다시 사용하여 품목 정보를 가져옵니다.
 import { getItemByProductCode } from "../api/itemApi"; 
 
 const ShipmentPage = () => {
-    // 🚨 추가: useNavigate 훅 사용
     const navigate = useNavigate(); 
     
     const [rows, setRows] = useState([
@@ -18,9 +14,9 @@ const ShipmentPage = () => {
             stockData: null, 
             itemData: null, 
             shipQuantity: "",
-            listPrice: 0,       // 정가 (백엔드 salePrice)
-            discountPrice: 0,   // 할인가
-            sellingPrice: 0,    // 판매가
+            listPrice: 0,
+            discountPrice: 0,
+            sellingPrice: 0,
             stockOptions: [], 
             selectedStockId: null, 
             currentStock: 0, 
@@ -28,7 +24,6 @@ const ShipmentPage = () => {
     ]);
     const [customerName, setCustomerName] = useState("");
 
-    // 가격 계산 로직 함수: 판매가 = 정가 - 할인가
     const calculateSellingPrice = (listPrice, discount) => {
         const lp = Number(listPrice) || 0;
         const d = Number(discount) || 0;
@@ -43,7 +38,6 @@ const ShipmentPage = () => {
         console.log("🔧 행 업데이트:", index, newRow);
     };
 
-    // 재고 ID (창고 위치) 변경 핸들러
     const handleStockChange = (index, stockId) => {
         const row = rows[index];
         const selectedStock = row.stockOptions.find(s => String(s.id) === String(stockId));
@@ -55,7 +49,7 @@ const ShipmentPage = () => {
             stockData: selectedStock, 
             selectedStockId: selectedStock.id, 
             currentStock: selectedStock.quantity, 
-            shipQuantity: 1, // 재고 선택 시 수량 기본값 1 설정
+            shipQuantity: 1,
         });
     };
 
@@ -65,37 +59,31 @@ const ShipmentPage = () => {
         try {
             console.log("🔎 [BLUR] 품목코드 입력:", productCode);
 
-            // 1. 재고 현황 확인 (이게 성공해야 품목 정보를 가져옵니다)
             const stockArray = await getStockByProductCode(productCode);
             console.log("📦 Stock 반환:", stockArray);
             
-            // 🚨 재고 현황에 등록된 재고가 없으면 에러 발생
             if (stockArray.length === 0) {
                  throw new Error("해당 품목은 현재 재고 현황에 등록된 재고가 없습니다.");
             }
 
-            // 2. 재고가 있다면, 품목 마스터 정보를 별도로 다시 가져옵니다.
-            //    (Stock 엔티티에 Item 정보가 포함되지 않았다고 가정)
             const item = await getItemByProductCode(productCode);
             console.log("📦 Item Master (From ItemApi) 반환:", item);
             
             if (!item) {
-                 // 재고는 있는데 품목 마스터에 정보가 없으면 데이터 불일치 에러
                  throw new Error("재고는 있으나 품목 마스터 정보를 찾을 수 없습니다.");
             }
             
-            // 품목 정보 설정
             const initialListPrice = item?.salePrice || 0; 
             const initialSellingPrice = calculateSellingPrice(initialListPrice, 0);
 
             updateRow(index, {
                 ...rows[index],
-                itemData: item, // 🚨 itemApi에서 가져온 Item 정보 사용
+                itemData: item,
                 stockData: null, 
                 listPrice: initialListPrice,
                 discountPrice: 0,
                 sellingPrice: initialSellingPrice,
-                stockOptions: stockArray, // 🚨 모든 재고 목록 저장
+                stockOptions: stockArray,
                 selectedStockId: null, 
                 currentStock: 0, 
             });
@@ -104,7 +92,7 @@ const ShipmentPage = () => {
             
         } catch (err) {
             alert(err.message || "해당 품목 코드 정보를 찾을 수 없습니다.");
-            // 실패 시 해당 행 초기화
+
             updateRow(index, {
                 productCode: "",
                 itemData: null,
@@ -120,7 +108,6 @@ const ShipmentPage = () => {
         }
     };
 
-    // 할인가 입력 및 판매가 재계산 핸들러 (유지)
     const handlePriceChange = (index, field, value) => {
         const row = rows[index];
         const updatedDiscountPrice = field === 'discountPrice' ? Number(value) : row.discountPrice;
@@ -133,7 +120,6 @@ const ShipmentPage = () => {
             sellingPrice: newSellingPrice
         });
     };
-
 
     const addRow = () => {
         setRows([
@@ -178,29 +164,19 @@ const ShipmentPage = () => {
             return;
         }
         
-        // 재고 초과 검사
-        const isQuantityInvalid = validRows.some(r => {
-            const invalid = Number(r.shipQuantity) > r.currentStock;
-            if (invalid) {
-                 console.log(`🔍 재고 부족: ${r.productCode}, 요청: ${r.shipQuantity}, 현재: ${r.currentStock}`);
-            }
-            return invalid;
-        });
+        const isQuantityInvalid = validRows.some(r => Number(r.shipQuantity) > r.currentStock);
 
         if (isQuantityInvalid) {
             alert("출하 수량이 현재 선택한 재고의 수량을 초과할 수 없습니다.");
             return;
         }
         
-        // 최종적으로 백엔드에 보낼 데이터 구성 
         const shipmentItems = validRows.map(r => ({
             stockId: r.selectedStockId, 
             quantity: Number(r.shipQuantity),
             sellingPrice: r.sellingPrice,
         }));
 
-        console.log("📤 백엔드에 보낼 shipmentItems:", shipmentItems);
-        
         try {
             const requestData = {
                 customerName: customerName,
@@ -211,10 +187,8 @@ const ShipmentPage = () => {
             
             alert("출하가 성공적으로 처리되었습니다. 재고 목록으로 이동합니다.");
 
-            // 성공 후 재고 목록 페이지로 이동
             navigate('/stock'); 
             
-            // 성공 시 상태 초기화
             setRows([
                 {
                     productCode: "",
@@ -300,7 +274,6 @@ const ShipmentPage = () => {
                                         {row.itemData?.brand || "-"} 
                                     </td>
 
-                                    {/* 재고 위치 (ID) 선택 드롭다운 */}
                                     <td>
                                         <select
                                             value={row.selectedStockId || ""}
@@ -318,15 +291,12 @@ const ShipmentPage = () => {
                                         </select>
                                     </td>
                                     
-                                    {/* 현재 유효 재고 수량 */}
                                     <td className="text-right" style={{ fontWeight: 'bold', color: row.currentStock === 0 && row.selectedStockId ? 'red' : 'inherit' }}>
                                         {row.currentStock ?? 0}
                                     </td>
                                     
-                                    {/* 정가 표시 (listPrice 상태는 salePrice 데이터를 담고 있음) */}
                                     <td className="text-right">{row.listPrice.toLocaleString() || "-"}</td>
 
-                                    {/* 할인가 입력 */}
                                     <td>
                                         <input
                                             type="number"
@@ -341,7 +311,6 @@ const ShipmentPage = () => {
                                         />
                                     </td>
 
-                                    {/* 판매가 표시 (계산 결과) */}
                                     <td className="text-right" style={{fontWeight: 'bold'}}>
                                         {row.sellingPrice.toLocaleString()}
                                     </td>
@@ -384,8 +353,15 @@ const ShipmentPage = () => {
                     </table>
                 </div>
 
-                {/* 버튼들을 한 줄에 배치 */}
-                <div style={{ display: 'flex', gap: '10px', marginTop: '10px', alignItems: 'center' }}>
+                {/* 🔧 수정된 버튼 영역 */}
+                <div 
+                    style={{ 
+                        display: 'flex', 
+                        gap: '6px',     // 버튼 간격 좁힘
+                        marginTop: '10px',
+                        alignItems: 'center' 
+                    }}
+                >
                     <button
                         onClick={addRow}
                         className="stock-button"
@@ -393,7 +369,10 @@ const ShipmentPage = () => {
                             backgroundColor: "#28a745",
                             color: "white",
                             borderColor: "#1e7e34",
-                            fontWeight: 400
+                            fontWeight: 400,
+                            padding: "6px 12px", // 동일 크기
+                            height: "34px",
+                            fontSize: "14px"
                         }}
                     >
                         + 행 추가
@@ -401,15 +380,15 @@ const ShipmentPage = () => {
 
                     <button 
                         onClick={handleSubmit} 
-                        className="form-submit-button"
+                        className="stock-button"
                         style={{
                             backgroundColor: "#007bff",
                             color: "white",
-                            border: "none",
-                            padding: "10px 20px",
-                            borderRadius: "4px",
-                            cursor: "pointer",
-                            fontWeight: 400
+                            borderColor: "#0069d9",
+                            fontWeight: 400,
+                            padding: "6px 12px", // 동일 크기
+                            height: "34px",
+                            fontSize: "14px",
                         }}
                     >
                         출하 처리 (판매 등록)

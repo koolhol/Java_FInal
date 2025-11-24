@@ -21,12 +21,13 @@ function PurchaseOrderTable({ orders }) {
         <table className="erp-table">
             <thead>
                 <tr>
+                    {/* 🚨 추가: 품목 코드 */}
+                    <th>품목 코드</th>
                     <th>거래처</th>
                     <th>브랜드</th>
                     <th>품목</th>
                     <th>수량</th>
                     <th>원가</th>
-                    <th>정가</th>
                     <th>상태</th>
                     <th>주문일</th>
                 </tr>
@@ -35,15 +36,14 @@ function PurchaseOrderTable({ orders }) {
             <tbody>
                 {orders.map(order => (
                     <tr key={order.id}>
+                        {/* 🚨 추가: 품목 코드 표시 (order.productCode 가정) */}
+                        <td>{order.productCode || "-"}</td>
                         <td>{order.supplier}</td>
-                        {/* 브랜드 표시 */}
                         <td>{order.brand || "-"}</td> 
                         <td>{order.itemName}</td>
                         <td>{order.quantity}</td>
                         {/* 원가 표시 */}
                         <td className="text-right">{formatPrice(order.costPrice)}</td> 
-                        {/* 정가 표시 */}
-                        <td className="text-right">{formatPrice(order.salePrice)}</td> 
                         <td>{statusMap[order.status]}</td>
                         <td>{new Date(order.orderDate).toLocaleString()}</td>
                     </tr>

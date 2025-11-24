@@ -40,8 +40,15 @@ function PurchaseOrderPage() {
                 // 1. 발주 생성
                 await createPurchaseOrder({
                     supplier: "본사",
+                    // 🚨 핵심 수정: productCode 전송 (PurchaseOrderTable에서 productCode를 사용했으므로)
+                    // row.itemData.productCode가 null이 아닌지 확인해야 합니다!
+                    productCode: row.itemData.productCode, 
+                    
                     itemName: row.itemData.productName,
-                    quantity: Number(row.orderQuantity)
+                    quantity: Number(row.orderQuantity),
+                    
+                    brand: row.itemData.brand, 
+                    costPrice: row.itemData.costPrice,
                 });
 
                 // 2. 재고 자동 등록 (warehouseLocation 반영)
@@ -57,7 +64,7 @@ function PurchaseOrderPage() {
 
         } catch (err) {
             console.error(err);
-            setError("발주 등록 중 오류가 발생했습니다.");
+            setError("구매 주문 생성 중 오류가 발생했습니다. (키 중복 또는 필수 값 누락 확인)");
         } finally {
             setIsLoading(false);
         }

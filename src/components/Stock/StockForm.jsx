@@ -279,7 +279,6 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                             <option value="">창고 선택</option>
                             <option value="A">창고 A</option>
                             <option value="B">창고 B</option>
-                            <option value="C">창고 C</option> {/* 필요 시 추가 */}
                         </select>
                     </div>
 

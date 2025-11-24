@@ -62,9 +62,8 @@ const ItemBulkEditForm = ({ items: initialItems, onClose }) => {
                     <table className="erp-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
                             <tr style={{ position: 'sticky', top: 0, backgroundColor: '#f4f4f4' }}>
-                                <th>품목 코드</th>
-                                <th>품목명</th>
-                                <th>모델명</th>
+                                <th>제품 코드</th>
+                                <th>제품명</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -83,14 +82,6 @@ const ItemBulkEditForm = ({ items: initialItems, onClose }) => {
                                             type="text" 
                                             value={item.productName} 
                                             onChange={(e) => handleFieldChange(item.productCode, 'productName', e.target.value)}
-                                            style={{ border: '1px solid #ddd', width: '90%' }}
-                                        />
-                                    </td>
-                                    <td>
-                                        <input 
-                                            type="text" 
-                                            value={item.spec || ''} 
-                                            onChange={(e) => handleFieldChange(item.productCode, 'spec', e.target.value)}
                                             style={{ border: '1px solid #ddd', width: '90%' }}
                                         />
                                     </td>

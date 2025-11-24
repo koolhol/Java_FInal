@@ -89,7 +89,6 @@ function PurchaseForm({ onCreateOrder }) {
                         <th>제품명</th>
                         <th>원가</th>
                         <th>정가</th>
-                        <th>규격/단위</th>
                         <th>창고</th>
                         <th>수량</th>
                         <th>삭제</th>
@@ -119,12 +118,6 @@ function PurchaseForm({ onCreateOrder }) {
                             <td className="text-right">
                                 {formatPrice(row.itemData?.salePrice)}
                             </td>
-                            
-                            <td>
-                                {row.itemData
-                                    ? `${row.itemData.spec || ""} / ${row.itemData.unit || ""}`
-                                    : "-"}
-                            </td>
                             <td>
                                 <select
                                     value={row.warehouse || row.itemData?.baseWarehouse || ""}
@@ -138,7 +131,6 @@ function PurchaseForm({ onCreateOrder }) {
                                     <option value="">창고 선택</option>
                                     <option value="A">창고 A</option>
                                     <option value="B">창고 B</option>
-                                    <option value="C">창고 C</option>
                                 </select>
                             </td>
                             <td>

@@ -15,10 +15,9 @@ const Layout = () => {
     return (
         <div className="app-layout">
             
-            {/* 1. 상단 파란색 헤더 */}
             <header className="top-header">
                 <div className="logo">
-                    <span>최 강 한 화</span>
+                    <span>한화 텔레폰</span>
                     <span className="year-select">2025년 ▾</span>
                 </div>
                 <div className="header-utils">
@@ -69,24 +68,12 @@ const Layout = () => {
                     </div>
 
                     <ul className="tree-menu">
-                        {/* 🟢 기초정보 (품목 코드 등록 메뉴만 추가) */}
                         <li className="tree-category">
                             <span>📁 기초정보</span>
-                            <ul className="tree-items">
-                                <NavLink to="/item-management">
-                                    <span className="tree-icon">📄</span> 제품 코드 등록
-                                </NavLink> 
-                                <li className="fake-item"><span className="tree-icon">📄</span>거래처</li>
-                                <li className="fake-item"><span className="tree-icon">📄</span>품목</li>
-                                <li className="fake-item"><span className="tree-icon">📄</span>범주/분류</li>
-                            </ul>
                         </li>
-
-                        {/* 🔵 재고/생산 (원래 구조 유지) */}
                         <li className="tree-category active">
                             <span>📁 제품 재고/관리</span>
                             <ul className="tree-items">
-                                {/* NavLink에 to 속성이 없는 것 수정: /product-code 경로로 연결 가정 */}
                                 <li>
                                 <NavLink to="/product-price-list">
                                     <span className="tree-icon">📄</span> 제품 단가표
@@ -122,19 +109,9 @@ const Layout = () => {
 
                         <li className="tree-category active">
                             <span>📁 고객관리</span>
-                            <ul className="tree-items">
-                                <li>
-                                    {/* 원래 비어있던 li 요소 유지 */}
-                                </li>
-                            </ul>
                         </li>
                         <li className="tree-category active">
                             <span>📁 환경설정</span>
-                            <ul className="tree-items">
-                                <li>
-                                    {/* 원래 비어있던 li 요소 유지 */}
-                                </li>
-                            </ul>
                         </li>
                     </ul>
                 </nav>

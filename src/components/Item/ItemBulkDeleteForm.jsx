@@ -90,7 +90,6 @@ const ItemBulkDeleteForm = ({ items, onClose }) => {
                                 </th>
                                 <th>품목 코드</th>
                                 <th>품목명</th>
-                                <th>규격/모델</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -105,7 +104,6 @@ const ItemBulkDeleteForm = ({ items, onClose }) => {
                                     </td>
                                     <td>{item.productCode}</td>
                                     <td>{item.productName}</td>
-                                    <td>{item.spec || '-'}</td>
                                 </tr>
                             ))}
                         </tbody>
