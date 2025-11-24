@@ -10,7 +10,11 @@ const API_BASE_URL = 'http://localhost:8080/api';
 export const getShipmentStatusList = async () => {
     try {
         const response = await axios.get(`${API_BASE_URL}/shipments`);
-        return response.data;
+        
+        // 🚨 수정된 부분: response.data가 이미 배열이므로 그대로 반환합니다.
+        // 이전에 시도했던 response.data.data에서 원상 복구합니다.
+        return response.data; 
+
     } catch (error) {
         console.error("Error fetching shipment status list:", error);
         throw new Error(error.response?.data?.message || "출하 현황 목록을 불러오는 데 실패했습니다.");

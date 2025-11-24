@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { getShipmentStatusList, cancelShipment, removeShipmentRecord } from '../api/shipmentApi'; 
 
 const ShipmentStatusPage = () => {
-    const [shipments, setShipments] = useState([]);
+    const [shipments, setShipments] = useState([]); 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -14,9 +14,10 @@ const ShipmentStatusPage = () => {
         setLoading(true);
         try {
             const data = await getShipmentStatusList();
-            setShipments(data);
+            setShipments(Array.isArray(data) ? data : []); 
         } catch (err) {
             console.error("판매 현황 조회 오류:", err);
+            setShipments([]); 
             setError(err.message || "판매 현황을 불러오는 데 실패했습니다.");
         } finally {
             setLoading(false);
@@ -32,17 +33,12 @@ const ShipmentStatusPage = () => {
         if (!window.confirm(`판매 기록 ID: ${id}에 대한 판매를 취소하고 재고를 원복시키겠습니까?`)) {
             return;
         }
-
         setLoading(true);
         setError(null);
-
         try {
-            // 🚨 수정: POST /api/shipments/{id}/cancel 호출
             await cancelShipment(id); 
             alert("판매 취소가 성공적으로 처리되었습니다. 재고가 원복되었습니다.");
-            
             await fetchShipments(); 
-
         } catch (err) {
             console.error("판매 취소 오류:", err);
             setError(err.response?.data?.message || err.message || "판매 취소에 실패했습니다.");
@@ -55,17 +51,12 @@ const ShipmentStatusPage = () => {
         if (!window.confirm(`경고: 기록 ID: ${id}를 영구히 삭제합니다. (재고는 복구되지 않습니다.) 계속하시겠습니까?`)) {
             return;
         }
-
         setLoading(true);
         setError(null);
-
         try {
-            // 🚨 수정: DELETE /api/shipments/{id} 호출
             await removeShipmentRecord(id); 
             alert("판매 기록이 성공적으로 삭제되었습니다. (재고는 변동 없음)");
-            
             await fetchShipments(); 
-
         } catch (err) {
             console.error("판매 기록 삭제 오류:", err);
             setError(err.response?.data?.message || err.message || "판매 기록 삭제에 실패했습니다.");
@@ -89,9 +80,33 @@ const ShipmentStatusPage = () => {
         </div>
     );
 
-    // 가격 포맷팅 헬퍼 함수
+    // 💰 가격 포맷팅 헬퍼 함수: 최종 안정성 강화 및 0 처리
     const formatPrice = (price) => {
-        return price != null ? Number(price).toLocaleString() : '-';
+        if (price == null) { 
+            return '-';
+        }
+        
+        const priceStr = String(price).trim();
+        if (priceStr === "") {
+            return '-';
+        }
+
+        let numPrice;
+        try {
+            numPrice = Number(priceStr); 
+        } catch (e) {
+            return '-'; 
+        }
+        
+        if (!Number.isFinite(numPrice)) {
+            return '-';
+        }
+        
+        if (numPrice === 0) {
+            return '0';
+        }
+        
+        return numPrice.toLocaleString('ko-KR'); 
     };
 
     return (
@@ -99,8 +114,8 @@ const ShipmentStatusPage = () => {
             <h1 className="erp-header">
                 판매 현황 목록
             </h1>
-
-            {shipments.length === 0 ? (
+            
+            {(shipments ?? []).length === 0 ? (
                 <p className="no-data-message">현재 기록된 판매 내역이 없습니다.</p>
             ) : (
                 <div className="table-wrapper">
@@ -108,14 +123,11 @@ const ShipmentStatusPage = () => {
                         <thead>
                             <tr>
                                 <th>제품 코드</th>
-                                {/* 🚨 추가: 브랜드 */}
-                                <th>브랜드</th>
+                                <th>브랜드</th> 
                                 <th>제품명</th>
                                 <th>수량</th>
                                 <th>고객명</th>
-                                {/* 🚨 추가: 정가 */}
                                 <th>정가</th> 
-                                {/* 🚨 추가: 판매가 */}
                                 <th>판매가</th> 
                                 <th>판매일시</th>
                                 <th>기능</th>
@@ -123,19 +135,19 @@ const ShipmentStatusPage = () => {
                         </thead>
                         
                         <tbody>
-                            {shipments.map((item) => (
+                            {(shipments ?? []).map((item) => (
                                 <tr key={item.id}>
-                                    <td>{item.productCode}</td>
-                                    {/* 🚨 데이터 표시: 브랜드 */}
-                                    <td>{item.brand || '-'}</td>
-                                    <td>{item.productName}</td>
-                                    <td className="text-right">{item.shippedQuantity}</td>
-                                    <td>{item.customerName}</td>
-                                    {/* 🚨 데이터 표시: 정가 */}
-                                    <td className="text-right">{formatPrice(item.listPrice)}</td>
-                                    {/* 🚨 데이터 표시: 판매가 */}
-                                    <td className="text-right" style={{ fontWeight: 'bold' }}>{formatPrice(item.sellingPrice)}</td>
-                                    <td>{new Date(item.shipmentDate).toLocaleString()}</td>
+                                    <td>{item?.productCode}</td> 
+                                    {/* 브랜드: String().trim()을 통해 확실한 빈 문자열 처리 */}
+                                    <td>{String(item?.brand || '').trim() || '-'}</td> 
+                                    <td>{item?.productName}</td> 
+                                    <td className="text-right">{item?.shippedQuantity}</td>
+                                    <td>{item?.customerName}</td>
+                                    {/* 정가: item?.listPrice 사용 (JSON 응답 필드명 기준) */}
+                                    <td>{formatPrice(item?.listPrice)}</td> 
+                                    {/* 판매가: item?.sellingPrice 사용 */}
+                                    <td style={{ fontWeight: 'bold' }}>{formatPrice(item?.sellingPrice)}</td> 
+                                    <td>{new Date(item?.shipmentDate).toLocaleString()}</td>
                                     <td>
                                         <button
                                             className="cancel-button"

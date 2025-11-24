@@ -3,6 +3,14 @@
 import React, { useState } from 'react';
 import { getItemByProductCode } from '../../api/itemApi';
 
+// 💰 가격 포맷팅 헬퍼 함수
+const formatPrice = (price) => {
+    // 🚨 null, undefined, 0, 빈 문자열 등을 모두 처리하여 '0' 또는 포맷된 문자열 반환
+    const numPrice = Number(price);
+    if (!Number.isFinite(numPrice) || numPrice === 0) return '0';
+    return numPrice.toLocaleString('ko-KR');
+};
+
 function PurchaseForm({ onCreateOrder }) {
     // 각 행(row)마다 warehouse 필드 추가
     const [rows, setRows] = useState([
@@ -32,9 +40,11 @@ function PurchaseForm({ onCreateOrder }) {
 
         try {
             const item = await getItemByProductCode(productCode);
+            // API 응답에서 itemData를 성공적으로 가져옴
             updateRow(index, { ...rows[index], itemData: item });
         } catch (err) {
             alert("제품 코드를 찾을 수 없습니다.");
+            // 실패 시 해당 행을 초기화하여 잘못된 데이터가 넘어가지 않도록 방지
             updateRow(index, { productCode: "", itemData: null, orderQuantity: "", warehouse: "" });
         }
     };
@@ -42,7 +52,13 @@ function PurchaseForm({ onCreateOrder }) {
     const handleSubmit = () => {
         // 유효한 주문만 필터링
         const validOrders = rows
-            .filter(r => r.itemData && Number(r.orderQuantity) > 0)
+            .filter(r => 
+                // 🚨 핵심 수정: itemData가 존재하고, itemData.id(itemMasterId)가 유효하며, 
+                // 수량이 0보다 큰 경우에만 허용
+                r.itemData && 
+                r.itemData.id && 
+                Number(r.orderQuantity) > 0
+            )
             .map(r => ({
                 ...r,
                 // warehouse 선택값 우선, 없으면 baseWarehouse, 없으면 WH100
@@ -50,7 +66,7 @@ function PurchaseForm({ onCreateOrder }) {
             }));
 
         if (validOrders.length === 0) {
-            alert("올바른 제품과 수량을 입력하세요.");
+            alert("유효한 제품 코드, 수량, 그리고 품목 마스터 데이터(ID 포함)가 모두 확인되어야 합니다.");
             return;
         }
 
@@ -69,7 +85,10 @@ function PurchaseForm({ onCreateOrder }) {
                 <thead>
                     <tr>
                         <th>제품 코드</th>
+                        <th>브랜드</th>
                         <th>제품명</th>
+                        <th>원가</th>
+                        <th>정가</th>
                         <th>규격/단위</th>
                         <th>창고</th>
                         <th>수량</th>
@@ -91,7 +110,16 @@ function PurchaseForm({ onCreateOrder }) {
                                     }
                                 />
                             </td>
+                            <td>{row.itemData?.brand || "-"}</td>
                             <td>{row.itemData?.productName || "-"}</td>
+                            
+                            <td className="text-right">
+                                {formatPrice(row.itemData?.costPrice)}
+                            </td>
+                            <td className="text-right">
+                                {formatPrice(row.itemData?.salePrice)}
+                            </td>
+                            
                             <td>
                                 {row.itemData
                                     ? `${row.itemData.spec || ""} / ${row.itemData.unit || ""}`
