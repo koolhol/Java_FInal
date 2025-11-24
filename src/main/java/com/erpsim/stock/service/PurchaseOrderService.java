@@ -25,9 +25,17 @@ public class PurchaseOrderService {
     @Transactional
     public PurchaseOrder createPurchaseOrder(PurchaseOrderRequestDto requestDto) {
         PurchaseOrder newOrder = PurchaseOrder.builder()
+
+                // 🚨 핵심 수정: 품목 코드 필드 매핑 추가
+                .productCode(requestDto.getProductCode())
+
                 .supplier(requestDto.getSupplier())
                 .itemName(requestDto.getItemName())
                 .quantity(requestDto.getQuantity())
+
+                .brand(requestDto.getBrand())
+                .costPrice(requestDto.getCostPrice())
+
                 .status("PENDING") // 초기 상태는 '대기 중'
                 .orderDate(LocalDateTime.now())
                 .build();
@@ -39,7 +47,6 @@ public class PurchaseOrderService {
      * 모든 주문서 목록을 최신 순으로 조회합니다.
      */
     public List<PurchaseOrder> findAllPurchaseOrders() {
-        // JPA의 findAll을 사용하며, 필요시 Sort.by("orderDate").descending()을 사용할 수 있습니다.
         return orderRepository.findAll();
     }
 }

@@ -20,7 +20,7 @@ public class ItemService {
     private final ItemRepository itemRepository;
     private final ItemMasterService itemMasterService;
 
-    // 🚨 1. ID로 Item을 조회하는 메서드 추가 (StockService/ShipmentService에서 FK 검증 및 설정에 사용)
+    // 🚨 1. ID로 Item을 조회하는 메서드 (findById로 이름 변경 없이 유지)
     public Item findById(Long id) {
         return itemRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Item ID " + id + "를 찾을 수 없습니다."));

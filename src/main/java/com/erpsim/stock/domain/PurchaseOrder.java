@@ -22,11 +22,21 @@ public class PurchaseOrder {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // 🚨 품목 코드 컬럼 추가
+    @Column(name = "product_code", nullable = false)
+    private String productCode;
+
     @Column(name = "supplier", nullable = false)
     private String supplier;
 
     @Column(name = "item_name", nullable = false)
     private String itemName;
+
+    @Column(name = "brand")
+    private String brand;
+
+    @Column(name = "cost_price")
+    private Integer costPrice;
 
     @Column(name = "quantity", nullable = false)
     private Integer quantity;
