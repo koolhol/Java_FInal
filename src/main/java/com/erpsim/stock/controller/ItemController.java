@@ -3,6 +3,7 @@ package com.erpsim.stock.controller;
 import com.erpsim.stock.domain.Item;
 import com.erpsim.stock.dto.ItemPriceDTO;
 import com.erpsim.stock.service.ItemService;
+import com.erpsim.stock.service.ItemMasterService; // *** 추가: ItemMasterService 임포트 ***
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,9 +18,14 @@ import java.util.Map;
 public class ItemController {
 
     private final ItemService itemService;
+    private final ItemMasterService itemMasterService; // *** 추가: ItemMasterService 필드 선언 ***
 
     @Autowired
-    public ItemController(ItemService itemService) { this.itemService = itemService; }
+    // *** 수정: ItemMasterService 주입받도록 생성자 변경 ***
+    public ItemController(ItemService itemService, ItemMasterService itemMasterService) {
+        this.itemService = itemService;
+        this.itemMasterService = itemMasterService;
+    }
 
     @GetMapping
     public ResponseEntity<List<Item>> getItemList(@RequestParam(required = false) String keyword) {
@@ -65,7 +71,8 @@ public class ItemController {
 
     @GetMapping("/price-list")
     public ResponseEntity<List<ItemPriceDTO>> getItemPriceList() {
-        return ResponseEntity.ok(itemService.getPriceList());
+        // *** 수정: ItemService 대신 ItemMasterService의 getPriceList 호출 ***
+        return ResponseEntity.ok(itemMasterService.getPriceList());
     }
 
     @ExceptionHandler(RuntimeException.class)

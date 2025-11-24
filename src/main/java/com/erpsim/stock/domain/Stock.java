@@ -22,8 +22,14 @@ public class Stock {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // *** 누락되거나 잘못된 필드명을 itemMasterCode (String)으로 수정/추가합니다. ***
-    @Column(nullable = false, length = 50)
+    // 🚨 수정: itemMasterId 필드를 Item 엔티티를 참조하는 관계로 변경합니다.
+    // Stock의 'item_master_id' 컬럼이 Item의 'id' (PK)를 참조하도록 설정합니다.
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "item_master_id", referencedColumnName = "id", nullable = false)
+    private Item item; // Item 엔티티 자체를 참조
+
+    // 2. 제품 코드 필드: 기존 DB 스키마 유지를 위해 남겨둡니다.
+    @Column(name = "item_master_code", nullable = false, length = 50)
     private String itemMasterCode;
 
     @Column(nullable = false)

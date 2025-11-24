@@ -1,18 +1,15 @@
-// src/main/java/com/erpsim/stock/domain/Shipment.java
-
 package com.erpsim.stock.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
-import lombok.AccessLevel;
 
 @Entity
 @Getter
 @Setter
-@Builder // ✅ 빌더 유지
-@AllArgsConstructor // ✅ [추가] 모든 필드 생성자를 추가하여 Lombok 오류 해결
-@NoArgsConstructor(access = AccessLevel.PROTECTED) // ❌ [수정 필요] 이 부분을 제거하거나, @AllArgsConstructor로 대체
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Table(name = "shipment")
 public class Shipment {
 
@@ -20,7 +17,7 @@ public class Shipment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // 출하된 재고의 ID
+    // 출하된 재고의 ID (Stock ID)
     @Column(nullable = false)
     private Long stockId;
 
@@ -35,22 +32,30 @@ public class Shipment {
     @Column(nullable = false)
     private Integer shippedQuantity;
 
-    // 출하를 요청한 고객사 (추가된 필드)
+    // 판매가 필드
+    @Column(nullable = false)
+    private Double sellingPrice;
+
+    // 출하를 요청한 고객사
     @Column(nullable = false)
     private String customerName;
 
-    // 출하 시간 (기록이 생성된 시간)
+    // 출하 시간
     @Column(nullable = false)
     private LocalDateTime shipmentDate;
 
-    // 거래 취소 상태 플래그
-    @Column(name = "IS_CANCELLED", nullable = false)
+    // 출하 상태
+    @Column(nullable = false)
     @Builder.Default
-    private boolean isCancelled = false;
+    private String status = "COMPLETED";
 
-    // 소프트 삭제 플래그 (목록에서 숨김)
-    @Column(name = "IS_DELETED", nullable = false)
+    // 출하 취소 여부 필드
+    @Column(name = "is_cancelled", nullable = false)
     @Builder.Default
-    private boolean isDeleted = false;
+    private Boolean isCancelled = false;
 
+    // 🚨 핵심 수정: is_deleted 필드 추가 및 기본값 false 설정
+    @Column(name = "is_deleted", nullable = false)
+    @Builder.Default
+    private Boolean isDeleted = false; // 기본값은 false (삭제되지 않음)
 }

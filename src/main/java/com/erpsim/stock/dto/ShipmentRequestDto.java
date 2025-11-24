@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import java.util.List; 
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -21,15 +21,17 @@ public class ShipmentRequestDto {
      * 출하 품목 리스트 (JSON 배열로 받아야 함)
      */
     @NotNull(message = "출하 품목 리스트는 필수입니다.")
-    private List<ShipmentItemDto> items; // List 타입 선언
+    // List<ShipmentItemDto>는 이제 com.erpsim.stock.dto 패키지의 독립된 클래스를 참조합니다.
+    private List<ShipmentItemDto> items;
 
-    /**
-     * 출하할 개별 품목 정보 (내부 정적 클래스)
-     */
+    // =========================================================
+    // *** 오류 해결을 위해 중첩 클래스 정의를 삭제합니다. ***
+    // ShipmentItemDto는 별도의 파일로 존재해야 합니다.
+    // =========================================================
+    /*
     @Data
     @NoArgsConstructor
     public static class ShipmentItemDto {
-
         @NotNull(message = "재고 ID는 필수입니다.")
         private Long id;
 
@@ -37,4 +39,5 @@ public class ShipmentRequestDto {
         @NotNull(message = "출하 수량은 필수입니다.")
         private Integer quantity;
     }
+    */
 }

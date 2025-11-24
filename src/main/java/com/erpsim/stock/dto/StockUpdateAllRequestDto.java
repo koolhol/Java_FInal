@@ -14,9 +14,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class StockUpdateAllRequestDto {
 
-    // *** 수정 완료: itemMasterId (Long) -> productCode (String) ***
-    private String productCode;
-
+    private String productCode; // String 타입으로 통일
     private Integer quantity;
     private String warehouseLocation;
 }
