@@ -1,7 +1,9 @@
+// src/main/java/com/erpsim/stock/controller/ShipmentController.java
+
 package com.erpsim.stock.controller;
 
 import com.erpsim.stock.dto.ShipmentRequestDto;
-import com.erpsim.stock.dto.ShipmentResponseDto;
+import com.erpsim.stock.dto.ShipmentStatusDTO; // 🚨 DTO Import
 import com.erpsim.stock.service.ShipmentService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +22,8 @@ public class ShipmentController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ShipmentResponseDto>> getShipmentList() {
+    // 🚨 핵심 수정: 응답 DTO를 ShipmentStatusDTO로 변경
+    public ResponseEntity<List<ShipmentStatusDTO>> getShipmentList() {
         return ResponseEntity.ok(shipmentService.getShipmentStatusList());
     }
 
@@ -30,13 +33,10 @@ public class ShipmentController {
             shipmentService.processShipment(requestDto.getCustomerName(), requestDto.getItems());
             return ResponseEntity.ok("출하가 정상 처리되었습니다.");
         } catch (EntityNotFoundException e) {
-            // 품목이나 재고를 찾지 못했을 때 404를 반환하도록 추가
             return ResponseEntity.status(404).body("출하 처리 실패 (자원 없음): " + e.getMessage());
         } catch (IllegalArgumentException e) {
-            // 재고 부족 등의 유효성 검사 실패 시 400을 반환하도록 추가
             return ResponseEntity.status(400).body("출하 처리 실패 (유효하지 않은 요청): " + e.getMessage());
         } catch (Exception e) {
-            // 🚨 최종 오류 메시지를 클라이언트에게 전달
             return ResponseEntity.status(500).body("출하 처리 중 오류가 발생했습니다: " + e.getMessage());
         }
     }
