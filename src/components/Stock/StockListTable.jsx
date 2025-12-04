@@ -1,6 +1,7 @@
 // src/components/StockListTable.jsx
 
 import React from 'react';
+import { formatWarehouseName } from '../../utils/warehouseUtils';
 
 /**
  * 재고 목록 테이블 컴포넌트
@@ -62,7 +63,7 @@ const StockListTable = ({ stocks, onEditClick }) => {
                             <td>{stock.brand || '-'}</td>
                             <td>{stock.productName}</td>
                             <td>{stock.quantity}</td>
-                            <td>{stock.warehouseLocation}</td>
+                            <td>{formatWarehouseName(stock.warehouseLocation)}</td>
                             <td>{formatDate(stock.lastUpdatedDate)}</td>
                             <td>
                                 <button

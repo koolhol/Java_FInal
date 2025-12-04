@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { getItemByProductCode } from '../../api/itemApi';
+import { warehouseOptions } from '../../utils/warehouseUtils';
 
 // 💰 가격 포맷팅 헬퍼 함수
 const formatPrice = (price) => {
@@ -88,7 +89,6 @@ function PurchaseForm({ onCreateOrder }) {
                         <th>브랜드</th>
                         <th>제품명</th>
                         <th>원가</th>
-                        <th>정가</th>
                         <th>창고</th>
                         <th>수량</th>
                         <th>삭제</th>
@@ -115,9 +115,6 @@ function PurchaseForm({ onCreateOrder }) {
                             <td className="text-right">
                                 {formatPrice(row.itemData?.costPrice)}
                             </td>
-                            <td className="text-right">
-                                {formatPrice(row.itemData?.salePrice)}
-                            </td>
                             <td>
                                 <select
                                     value={row.warehouse || row.itemData?.baseWarehouse || ""}
@@ -129,8 +126,11 @@ function PurchaseForm({ onCreateOrder }) {
                                     className="stock-input"
                                 >
                                     <option value="">창고 선택</option>
-                                    <option value="A">진주 가호점</option>
-                                    <option value="B">진주 시청점</option>
+                                    {warehouseOptions.map((option) => (
+                                        <option key={option.value} value={option.value}>
+                                            {option.label}
+                                        </option>
+                                    ))}
                                 </select>
                             </td>
                             <td>

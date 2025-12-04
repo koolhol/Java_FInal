@@ -1,4 +1,5 @@
 // src/pages/PurchaseOrderPage.jsx
+// 역할: 발주 등록과 발주 목록 조회를 처리하는 페이지
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPurchaseOrder, getPurchaseOrders, addStock } from '../api/stockApi';
@@ -10,7 +11,6 @@ function PurchaseOrderPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
 
-    // 발주 목록 로드
     const loadPurchaseOrders = useCallback(async () => {
         setIsLoading(true);
         setError(null);
@@ -30,32 +30,28 @@ function PurchaseOrderPage() {
         loadPurchaseOrders();
     }, [loadPurchaseOrders]);
 
-    // 발주 등록 + 재고 자동 생성
+    // 발주 등록 + 재고 자동 반영
     const handleCreateOrder = async (validOrders) => {
         setIsLoading(true);
         setError(null);
 
         try {
             for (const row of validOrders) {
-                // 1. 발주 생성
                 await createPurchaseOrder({
                     supplier: "본사",
-                    // 🚨 핵심 수정: productCode 전송 (PurchaseOrderTable에서 productCode를 사용했으므로)
-                    // row.itemData.productCode가 null이 아닌지 확인해야 합니다!
                     productCode: row.itemData.productCode, 
-                    
                     itemName: row.itemData.productName,
                     quantity: Number(row.orderQuantity),
-                    
                     brand: row.itemData.brand, 
                     costPrice: row.itemData.costPrice,
+                    warehouseLocation: row.warehouseLocation || row.itemData.baseWarehouse || "A",
                 });
 
-                // 2. 재고 자동 등록 (warehouseLocation 반영)
+                // 재고 자동 등록 (warehouseLocation 반영)
                 await addStock({
                     itemMasterId: row.itemData.id,
                     quantity: Number(row.orderQuantity),
-                    warehouseLocation: row.warehouseLocation || row.itemData.baseWarehouse || "WH100"
+                    warehouseLocation: row.warehouseLocation || row.itemData.baseWarehouse || "A"
                 });
             }
 
@@ -64,7 +60,7 @@ function PurchaseOrderPage() {
 
         } catch (err) {
             console.error(err);
-            setError("구매 주문 생성 중 오류가 발생했습니다. (키 중복 또는 필수 값 누락 확인)");
+            setError("구매 주문 생성 과정에서 오류가 발생했습니다. (중복 또는 필수 값 누락 확인)");
         } finally {
             setIsLoading(false);
         }

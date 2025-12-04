@@ -2,6 +2,7 @@
 // 재고 일괄 삭제 폼 컴포넌트
 import React, { useState } from 'react';
 import { deleteStock } from '../../api/stockApi'; 
+import { formatWarehouseName } from '../../utils/warehouseUtils';
 
 const StockBulkDeleteForm = ({ stocks, onClose }) => {
     // 삭제할 ID 목록을 저장하는 상태
@@ -114,7 +115,7 @@ const StockBulkDeleteForm = ({ stocks, onClose }) => {
                                     <td>{stock.productCode}</td>
                                     <td>{stock.productName}</td>
                                     <td>{stock.quantity}</td> 
-                                    <td>{stock.warehouseLocation}</td>
+                                    <td>{formatWarehouseName(stock.warehouseLocation)}</td>
                                 </tr>
                             ))}
                         </tbody>

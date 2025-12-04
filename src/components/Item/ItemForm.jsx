@@ -1,25 +1,17 @@
-// src/components/ItemForm.jsx
+﻿// src/components/Item/ItemForm.jsx
 
-import React, { useState, useEffect } from 'react';
-// itemApi의 등록/수정 함수와 ItemMaster 조회 함수 임포트
-import { 
-    addItem, 
-    updateItem, 
-    // 🚨 수정 완료: getItemByProductCode 대신 getItemMasterInfoByProductCode 임포트
-    getItemMasterInfoByProductCode, 
-} from '../../api/itemApi'; 
+import React, { useEffect, useState } from 'react';
+import { addItem, updateItem, getItemMasterInfoByProductCode } from '../../api/itemApi';
 
-// ----------------------------------------------------
-// 재사용 가능한 품목 등록/수정 폼 컴포넌트 (ItemForm)
-// ----------------------------------------------------
-
+// 역할: 상품 코드 입력 시 ItemMaster 정보를 불러와 자동 채우고, 신규/수정 등록 폼을 처리
 const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
-    // 백엔드 Item 엔티티 구조에 맞춰 필드 초기화
     const initialItem = itemToEdit || { 
         productCode: '', 
         productName: '', 
         brand: '', 
-        baseWarehouse: 'A창고', 
+        spec: '', 
+        unit: 'EA',            // 백엔드 필수값: UI는 숨김
+        baseWarehouse: 'A',    // 백엔드 필수값: UI는 숨김
         costPrice: 0,
         salePrice: 0,
     };
@@ -27,52 +19,47 @@ const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
     const [item, setItem] = useState(initialItem);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
-    const [masterInfoLoading, setMasterInfoLoading] = useState(false); // 마스터 정보 로딩 상태
+    const [masterInfoLoading, setMasterInfoLoading] = useState(false);
     const isEditMode = !!itemToEdit;
-    
-    // 수정 모드 시, 초기 item 값을 설정
+
+    // 편집 모드일 때 문자열 가격으로 변환하여 입력 필드에 표시
     useEffect(() => {
         if (itemToEdit) {
-            // 숫자 필드가 문자열로 표시되도록 변환
-            setItem({ 
+            setItem({
                 ...itemToEdit,
-                costPrice: String(itemToEdit.costPrice || 0),
-                salePrice: String(itemToEdit.salePrice || 0)
+                costPrice: String(itemToEdit.costPrice ?? 0),
+                salePrice: String(itemToEdit.salePrice ?? 0),
             });
         }
     }, [itemToEdit]);
-    
-    // 품목 코드 입력 시 ItemMaster 정보 자동 조회
+
+    // 신규 등록 시 상품 코드 입력하면 ItemMaster 정보를 자동 조회해 채움
     useEffect(() => {
         const fetchItemMasterInfo = async () => {
-            const code = item.productCode.trim();
-            if (!code || isEditMode) return; // 코드가 없거나 수정 모드일 때는 실행하지 않음
+            const code = (item.productCode || '').trim();
+            if (!code || isEditMode) return;
 
             setMasterInfoLoading(true);
             setError(null);
-
             try {
-                // *** 🛑 핵심 수정 완료: getItemMasterInfoByProductCode 사용 🛑 ***
-                const masterData = await getItemMasterInfoByProductCode(code); 
-                
-                setItem(prev => ({
+                const masterData = await getItemMasterInfoByProductCode(code);
+                setItem((prev) => ({
                     ...prev,
                     productName: masterData.productName || '',
                     brand: masterData.brand || '',
                     spec: masterData.spec || '',
-                    // 원가와 정가도 마스터 정보에서 가져옵니다.
-                    costPrice: String(masterData.costPrice || 0),
-                    salePrice: String(masterData.salePrice || 0),
+                    unit: masterData.unit || prev.unit || 'EA',
+                    baseWarehouse: masterData.baseWarehouse || prev.baseWarehouse || 'A',
+                    costPrice: String(masterData.costPrice ?? 0),
+                    salePrice: String(masterData.salePrice ?? 0),
                 }));
-                
             } catch (err) {
-                // ItemMaster 정보 조회가 실패하면 필드를 비우고 에러를 표시합니다.
-                // console.warn("ItemMaster 정보 조회 실패:", err);
-                // setError(err.message || "기준 단가표에서 해당 코드를 찾을 수 없습니다."); // 에러 메시지를 사용자에게 보여줄 수 있습니다.
-                setItem(prev => ({
+                // 조회 실패 시 필수 필드만 초기화하고 계속 입력 가능
+                setItem((prev) => ({
                     ...prev,
                     productName: '',
                     brand: '',
+                    spec: '',
                     costPrice: '0',
                     salePrice: '0',
                 }));
@@ -81,59 +68,51 @@ const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
             }
         };
 
-        const timer = setTimeout(() => {
-            fetchItemMasterInfo();
-        }, 500); // 0.5초 디바운싱 적용
-
+        const timer = setTimeout(fetchItemMasterInfo, 400);
         return () => clearTimeout(timer);
-    }, [item.productCode, isEditMode]); // item.productCode가 변경될 때마다 실행
+    }, [item.productCode, isEditMode]);
 
-    // 폼 입력값 변경 핸들러
     const handleChange = (e) => {
         const { name, value } = e.target;
-        
-        // 원가/정가는 숫자만 입력 가능하도록 처리
         if (name === 'costPrice' || name === 'salePrice') {
             const numericValue = value.replace(/[^0-9.]/g, '');
-            setItem(prev => ({ ...prev, [name]: numericValue }));
+            setItem((prev) => ({ ...prev, [name]: numericValue }));
         } else {
-            setItem(prev => ({ ...prev, [name]: value }));
+            setItem((prev) => ({ ...prev, [name]: value }));
         }
     };
 
-    // 폼 제출 핸들러 (등록/수정)
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
         setError(null);
 
-        // 유효성 검사
-        if (!item.productCode || !item.productName || !item.brand || !item.costPrice || !item.salePrice) {
-            setError("모든 필수 항목을 입력해야 합니다.");
+        if (!item.productCode || !item.productName || !item.brand || item.costPrice === '' || item.salePrice === '') {
+            setError('모든 필수 값을 입력해주세요.');
             setLoading(false);
             return;
         }
 
         try {
-            // 백엔드에 전달하기 전에 숫자 필드를 Number 타입으로 변환
             const submitItem = {
                 ...item,
+                unit: item.unit || 'EA',
+                baseWarehouse: item.baseWarehouse || 'A',
                 costPrice: Number(item.costPrice),
                 salePrice: Number(item.salePrice),
             };
 
             if (isEditMode) {
-                await updateItem(submitItem); 
-                alert(`제품 코드 ${item.productCode}가 성공적으로 수정되었습니다.`);
+                await updateItem(submitItem);
+                alert(`상품 코드 ${item.productCode}가 수정되었습니다.`);
             } else {
                 await addItem(submitItem);
-                alert(`새 제품 ${item.productCode}가 성공적으로 등록되었습니다.`);
+                alert(`신규 상품 ${item.productCode}가 등록되었습니다.`);
             }
-            
-            onSubmitSuccess(); 
+            onSubmitSuccess();
         } catch (err) {
-            console.error("폼 제출 오류:", err);
-            setError(err.message || `제품 ${isEditMode ? '수정' : '등록'}에 실패했습니다.`);
+            console.error('폼 제출 오류:', err);
+            setError(err.message || `상품 ${isEditMode ? '수정' : '등록'}에 실패했습니다.`);
         } finally {
             setLoading(false);
         }
@@ -142,17 +121,14 @@ const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
     return (
         <div className="erp-modal-backdrop">
             <div className="erp-modal-content" style={{ width: '400px' }}>
-                <h2 className="modal-header">
-                    {isEditMode ? '제품 수정' : '제품 코드 등록'}
-                </h2>
-                
+                <h2 className="modal-header">{isEditMode ? '상품 수정' : '상품 코드 등록'}</h2>
+
                 {error && <p style={{ color: 'red', margin: '10px 0' }}>{error}</p>}
-                
+
                 <form className="erp-form" onSubmit={handleSubmit}>
-                    
-                    {/* 1. 제품 코드 */}
+                    {/* 1. 상품 코드 */}
                     <div className="form-group">
-                        <label htmlFor="productCode">제품 코드 등록</label>
+                        <label htmlFor="productCode">상품 코드 입력</label>
                         <input
                             id="productCode"
                             name="productCode"
@@ -163,26 +139,27 @@ const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
                             placeholder="Product Code"
                             required
                         />
-                        {masterInfoLoading && <p style={{ fontSize: '0.8em', color: 'gray' }}>기준 정보 조회 중...</p>}
+                        {masterInfoLoading && (
+                            <p style={{ fontSize: '0.8em', color: 'gray' }}>기본 정보 조회 중...</p>
+                        )}
                     </div>
 
-                    {/* 2. 제품명 (자동 채워짐) */}
+                    {/* 2. 상품명 (자동 채움) */}
                     <div className="form-group">
-                        <label htmlFor="productName">제품명</label>
+                        <label htmlFor="productName">상품명</label>
                         <input
                             id="productName"
                             name="productName"
                             type="text"
                             value={item.productName}
-                            // ItemMaster에서 가져오므로 수동 수정 불가
-                            readOnly 
+                            readOnly
                             disabled={loading || masterInfoLoading || !item.productCode}
-                            placeholder="제품 코드로 자동 채워짐"
+                            placeholder="상품 코드로 자동 채움"
                             required
                         />
                     </div>
-                    
-                    {/* 3. 브랜드 (자동 채워짐) */}
+
+                    {/* 3. 브랜드 (자동 채움) */}
                     <div className="form-group">
                         <label htmlFor="brand">브랜드</label>
                         <input
@@ -190,21 +167,20 @@ const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
                             name="brand"
                             type="text"
                             value={item.brand}
-                            // ItemMaster에서 가져오므로 수동 수정 불가
                             readOnly
                             disabled={loading || masterInfoLoading || !item.productCode}
-                            placeholder="제품 코드로 자동 채워짐"
+                            placeholder="상품 코드로 자동 채움"
                             required
                         />
                     </div>
-                    
-                    {/* 4. 원가 */}
+
+                    {/* 원가 */}
                     <div className="form-group">
                         <label htmlFor="costPrice">원가</label>
                         <input
                             id="costPrice"
                             name="costPrice"
-                            type="text" // 숫자 입력 타입이지만, 문자열 처리 후 Number로 변환
+                            type="text"
                             value={item.costPrice}
                             onChange={handleChange}
                             disabled={loading}
@@ -212,8 +188,8 @@ const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
                             required
                         />
                     </div>
-                    
-                    {/* 5. 정가 */}
+
+                    {/* 7. 정가 */}
                     <div className="form-group">
                         <label htmlFor="salePrice">정가</label>
                         <input
@@ -228,15 +204,9 @@ const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
                         />
                     </div>
 
-                    
-                    {/* 필수 입력 필드가 아니므로 unit과 baseWarehouse는 숨김 또는 기본값 유지 */}
-                    {/* <input type="hidden" name="unit" value={item.unit} />
-                    <input type="hidden" name="baseWarehouse" value={item.baseWarehouse} /> */}
-
-
                     <div className="form-actions">
                         <button type="submit" className="form-submit-button" disabled={loading || masterInfoLoading}>
-                            {loading ? '처리 중...' : (isEditMode ? '수정 완료' : '등록')}
+                            {loading ? '처리 중...' : isEditMode ? '수정 완료' : '등록'}
                         </button>
                         <button type="button" className="form-cancel-button" onClick={onClose} disabled={loading || masterInfoLoading}>
                             취소

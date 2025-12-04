@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { addStock, updateAllStockInfo } from '../../api/stockApi';
 // 품목 마스터 API (자동 채움에 사용)
 import { getItemByProductCode } from '../../api/itemApi';
+import { warehouseOptions } from '../../utils/warehouseUtils';
 
 // ✅ 인라인 스타일 객체 정의
 const modalOverlayStyle = {
@@ -277,8 +278,11 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                             className="fake-input"
                         >
                             <option value="">창고 선택</option>
-                            <option value="진주 호탄점">진주 호탄점</option>
-                            <option value="진주 가좌점">진주 가좌점</option>
+                            {warehouseOptions.map((option) => (
+                                <option key={option.value} value={option.value}>
+                                    {option.label}
+                                </option>
+                            ))}
                         </select>
                     </div>
 

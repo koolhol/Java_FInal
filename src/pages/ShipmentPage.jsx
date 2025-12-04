@@ -4,7 +4,10 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom"; 
 import { getStockByProductCode, processShipment } from "../api/stockApi"; 
 import { getItemByProductCode } from "../api/itemApi"; 
+import { formatWarehouseName } from "../utils/warehouseUtils"; 
 
+
+// 창고 코드 → 지점 명칭 매핑
 const ShipmentPage = () => {
     const navigate = useNavigate(); 
     
@@ -285,7 +288,7 @@ const ShipmentPage = () => {
                                             <option value="" disabled>재고 선택</option>
                                             {row.stockOptions.map(stock => (
                                                 <option key={stock.id} value={stock.id}>
-                                                    {stock.warehouseLocation} (ID: {stock.id}, {stock.quantity}개)
+                                                    {formatWarehouseName(stock.warehouseLocation)} (ID: {stock.id}, {stock.quantity}개)
                                                 </option>
                                             ))}
                                         </select>
@@ -391,7 +394,7 @@ const ShipmentPage = () => {
                             fontSize: "14px",
                         }}
                     >
-                        출하 처리 (판매 등록)
+                        판매 처리
                     </button>
                 </div>
             </div>

@@ -1,4 +1,5 @@
 // src/pages/StockManagementPage.jsx
+// 역할: 재고 검색, 등록/수정/삭제, 출하 취소를 통합 관리하는 화면
 
 import React, { useState, useEffect, useCallback } from 'react';
 import StockListTable from '../components/Stock/StockListTable.jsx';
@@ -7,6 +8,7 @@ import StockForm from '../components/Stock/StockForm.jsx';
 import StockBulkEditForm from '../components/Stock/StockBulkEditForm.jsx';
 import StockBulkDeleteForm from '../components/Stock/StockBulkDeleteForm.jsx';
 import { getStockList, addStock, deleteStock, cancelShipment } from '../api/stockApi';
+
 
 const StockManagementPage = () => {
     const [stocks, setStocks] = useState([]);

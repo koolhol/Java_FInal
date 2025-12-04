@@ -1,4 +1,5 @@
 // src/pages/ItemManagementPage.jsx
+// 역할: 상품 코드/이름으로 검색·등록·수정·삭제를 수행하는 품목 관리 화면
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { getItemList } from '../api/itemApi'; 

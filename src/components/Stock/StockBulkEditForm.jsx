@@ -2,6 +2,7 @@
 // 재고 일괄 수정 폼 컴포넌트
 import React, { useState } from 'react';
 import { updateAllStockInfo } from '../../api/stockApi'; 
+import { formatWarehouseName } from '../../utils/warehouseUtils';
 
 const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
     
@@ -108,7 +109,7 @@ const StockBulkEditForm = ({ stocks: initialStocks, onClose }) => {
                                     <td>
                                         <input 
                                             type="text" 
-                                            value={stock.warehouseLocation} 
+                                            value={formatWarehouseName(stock.warehouseLocation)} 
                                             readOnly
                                             // readOnly 상태이므로 onChange는 사실상 무시됩니다.
                                             onChange={(e) => handleFieldChange(stock.id, 'warehouseLocation', e.target.value)} 
