@@ -277,8 +277,8 @@ const StockForm = ({ stockToEdit, onSubmitSuccess, onClose }) => {
                             className="fake-input"
                         >
                             <option value="">창고 선택</option>
-                            <option value="A">창고 A</option>
-                            <option value="B">창고 B</option>
+                            <option value="진주 호탄점">진주 호탄점</option>
+                            <option value="진주 가좌점">진주 가좌점</option>
                         </select>
                     </div>
 

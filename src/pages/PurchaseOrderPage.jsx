@@ -72,7 +72,7 @@ function PurchaseOrderPage() {
 
     return (
         <div className="erp-container">
-            <h1 className="erp-header">발주서 관리</h1>
+            <h1 className="erp-header">발주 및 입고 관리</h1>
 
             <PurchaseForm onCreateOrder={handleCreateOrder} />
 

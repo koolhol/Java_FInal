@@ -101,7 +101,7 @@ const Layout = () => {
                                 </li>
                                 <li>
                                     <NavLink to="/purchase-order">
-                                        <span className="tree-icon">📄</span> 발주서 관리
+                                        <span className="tree-icon">📄</span> 발주 및 입고관리
                                     </NavLink>
                                 </li>
                             </ul>

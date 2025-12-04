@@ -160,14 +160,14 @@ const ShipmentPage = () => {
         const validRows = rows.filter(r => r.selectedStockId && Number(r.shipQuantity) > 0);
 
         if (validRows.length === 0) {
-            alert("유효한 출하 품목, 재고 위치 및 수량을 입력하세요.");
+            alert("유효한 판매 제품, 재고 위치 및 수량을 입력하세요.");
             return;
         }
         
         const isQuantityInvalid = validRows.some(r => Number(r.shipQuantity) > r.currentStock);
 
         if (isQuantityInvalid) {
-            alert("출하 수량이 현재 선택한 재고의 수량을 초과할 수 없습니다.");
+            alert("판매 수량이 현재 선택한 재고의 수량을 초과할 수 없습니다.");
             return;
         }
         
@@ -185,7 +185,7 @@ const ShipmentPage = () => {
 
             await processShipment(requestData); 
             
-            alert("출하가 성공적으로 처리되었습니다. 재고 목록으로 이동합니다.");
+            alert("판매가 성공적으로 처리되었습니다. 재고 목록으로 이동합니다.");
 
             navigate('/stock'); 
             
@@ -206,8 +206,8 @@ const ShipmentPage = () => {
             setCustomerName("");
             
         } catch (error) {
-            console.error("출하 오류:", error);
-            alert(error.message || "출하 처리 실패");
+            console.error("판매 오류:", error);
+            alert(error.message || "판매 처리 실패");
         }
     };
 

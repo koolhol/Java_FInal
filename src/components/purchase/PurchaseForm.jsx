@@ -129,8 +129,8 @@ function PurchaseForm({ onCreateOrder }) {
                                     className="stock-input"
                                 >
                                     <option value="">창고 선택</option>
-                                    <option value="A">창고 A</option>
-                                    <option value="B">창고 B</option>
+                                    <option value="A">진주 가호점</option>
+                                    <option value="B">진주 시청점</option>
                                 </select>
                             </td>
                             <td>

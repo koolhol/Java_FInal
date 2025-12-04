@@ -19,8 +19,6 @@ const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
         productCode: '', 
         productName: '', 
         brand: '', 
-        spec: '', 
-        unit: 'EA', 
         baseWarehouse: 'A창고', 
         costPrice: 0,
         salePrice: 0,
@@ -75,7 +73,6 @@ const ItemForm = ({ itemToEdit, onSubmitSuccess, onClose }) => {
                     ...prev,
                     productName: '',
                     brand: '',
-                    spec: '',
                     costPrice: '0',
                     salePrice: '0',
                 }));
