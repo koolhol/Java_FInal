@@ -1,4 +1,4 @@
-package com.erpsim.stock.domain;
+package com.erpsim.stock.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

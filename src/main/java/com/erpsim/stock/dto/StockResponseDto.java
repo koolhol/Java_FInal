@@ -1,7 +1,7 @@
 package com.erpsim.stock.dto;
 
-import com.erpsim.stock.domain.Stock;
-import com.erpsim.stock.domain.Item;
+import com.erpsim.stock.entity.Stock;
+import com.erpsim.stock.entity.Item;
 import lombok.*;
 
 import java.time.LocalDateTime;

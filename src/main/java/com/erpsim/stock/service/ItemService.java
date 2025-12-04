@@ -1,7 +1,7 @@
 package com.erpsim.stock.service;
 
-import com.erpsim.stock.domain.Item;
-import com.erpsim.stock.domain.ItemMaster;
+import com.erpsim.stock.entity.Item;
+import com.erpsim.stock.entity.ItemMaster;
 import com.erpsim.stock.dto.ItemPriceDTO;
 import com.erpsim.stock.repository.ItemRepository;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,6 @@
 package com.erpsim.stock.dto;
 
-import com.erpsim.stock.domain.PurchaseOrder;
+import com.erpsim.stock.entity.PurchaseOrder;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
@@ -19,6 +19,7 @@ public class PurchaseOrderResponseDto {
     private String brand;
     private Integer costPrice;
 
+    private String warehouseLocation; // 창고 위치
     private String status;
     private LocalDateTime orderDate;
 
@@ -35,6 +36,7 @@ public class PurchaseOrderResponseDto {
         this.brand = order.getBrand();
         this.costPrice = order.getCostPrice();
 
+        this.warehouseLocation = order.getWarehouseLocation();
         this.status = order.getStatus();
         this.orderDate = order.getOrderDate();
     }

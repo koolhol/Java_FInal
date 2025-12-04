@@ -1,6 +1,6 @@
 package com.erpsim.stock.service;
 
-import com.erpsim.stock.domain.ItemMaster;
+import com.erpsim.stock.entity.ItemMaster;
 import com.erpsim.stock.dto.ItemPriceDTO;
 import com.erpsim.stock.repository.ItemMasterRepository;
 import jakarta.persistence.EntityNotFoundException;

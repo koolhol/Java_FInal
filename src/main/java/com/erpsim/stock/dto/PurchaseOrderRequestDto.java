@@ -20,4 +20,6 @@ public class PurchaseOrderRequestDto {
 
     private String brand;
     private Integer costPrice;
+
+    private String warehouseLocation; // 창고 위치
 }

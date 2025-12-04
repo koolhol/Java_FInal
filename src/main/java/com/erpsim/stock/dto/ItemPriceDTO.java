@@ -1,7 +1,7 @@
 package com.erpsim.stock.dto;
 
-import com.erpsim.stock.domain.Item;
-import com.erpsim.stock.domain.ItemMaster;
+import com.erpsim.stock.entity.Item;
+import com.erpsim.stock.entity.ItemMaster;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;

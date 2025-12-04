@@ -1,6 +1,6 @@
 // 구매 주문서
 
-package com.erpsim.stock.domain;
+package com.erpsim.stock.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -40,6 +40,9 @@ public class PurchaseOrder {
 
     @Column(name = "quantity", nullable = false)
     private Integer quantity;
+
+    @Column(name = "warehouse_location")
+    private String warehouseLocation; // 창고 위치
 
     @Column(name = "status", nullable = false)
     private String status;

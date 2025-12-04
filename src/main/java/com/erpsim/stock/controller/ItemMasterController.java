@@ -1,6 +1,6 @@
 package com.erpsim.stock.controller;
 
-import com.erpsim.stock.domain.ItemMaster;
+import com.erpsim.stock.entity.ItemMaster;
 import com.erpsim.stock.dto.ItemPriceDTO;
 import com.erpsim.stock.service.ItemMasterService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +29,7 @@ public class ItemMasterController {
 
     // 2. 특정 품목 코드 조회 (GET http://localhost:8080/api/item-master/code/A 404 오류 해결)
     @GetMapping("/code/{productCode}")
-    public ResponseEntity<ItemMaster> getItemMasterByProductCode(@PathVariable String productCode) {
+    public ResponseEntity<ItemMaster> getItemMasterByProductCode(@PathVariable("productCode") String productCode) {
         try {
             ItemMaster master = itemMasterService.findItemMasterByProductCode(productCode);
             return ResponseEntity.ok(master);

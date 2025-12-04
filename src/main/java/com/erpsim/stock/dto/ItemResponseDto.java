@@ -1,6 +1,6 @@
 package com.erpsim.stock.dto;
 
-import com.erpsim.stock.domain.ItemMaster; // 🚨 [수정] ItemService의 반환 타입(ItemMaster)에 맞추기 위해 import 변경
+import com.erpsim.stock.entity.ItemMaster; // 🚨 [수정] ItemService의 반환 타입(ItemMaster)에 맞추기 위해 import 변경
 import lombok.Data;
 import lombok.NoArgsConstructor;
 

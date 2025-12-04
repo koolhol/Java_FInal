@@ -1,13 +1,12 @@
 // src/main/java/com/erpsim/stock/domain/ShipmentItem.java (패키지: domain)
 
 // 🚨 패키지는 domain으로 유지
-package com.erpsim.stock.domain;
+package com.erpsim.stock.entity;
 
 import jakarta.persistence.*;
 
 // 🚨 추가: Shipment 및 Stock 엔티티가 domain 패키지에 있다고 가정하고 import 추가
-import com.erpsim.stock.domain.Shipment;
-import com.erpsim.stock.domain.Stock;
+
 
 @Entity
 @Table(name = "shipment_item")

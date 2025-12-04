@@ -2,8 +2,10 @@
 
 package com.erpsim.stock.service;
 
-import com.erpsim.stock.domain.Item;
-import com.erpsim.stock.domain.Stock;
+// 역할: 재고 등록/조회/수정/삭제 및 출하 시 수량 증감 처리
+
+import com.erpsim.stock.entity.Item;
+import com.erpsim.stock.entity.Stock;
 import com.erpsim.stock.dto.StockRequestDto;
 import com.erpsim.stock.dto.StockResponseDto;
 import com.erpsim.stock.dto.StockUpdateAllRequestDto;

@@ -2,7 +2,9 @@
 
 package com.erpsim.stock.controller;
 
-import com.erpsim.stock.domain.PurchaseOrder;
+// 역할: 발주 생성 및 발주 목록 조회를 제공하는 API
+
+import com.erpsim.stock.entity.PurchaseOrder;
 import com.erpsim.stock.dto.PurchaseOrderRequestDto;
 import com.erpsim.stock.dto.PurchaseOrderResponseDto;
 import com.erpsim.stock.service.PurchaseOrderService;

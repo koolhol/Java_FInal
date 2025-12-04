@@ -1,6 +1,8 @@
 package com.erpsim.stock.controller;
 
-import com.erpsim.stock.domain.Item;
+// 역할: 품목(상품) 조회·등록·수정·삭제 API 제공
+
+import com.erpsim.stock.entity.Item;
 import com.erpsim.stock.dto.ItemPriceDTO;
 import com.erpsim.stock.service.ItemService;
 import com.erpsim.stock.service.ItemMasterService; // *** 추가: ItemMasterService 임포트 ***
@@ -28,12 +30,14 @@ public class ItemController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Item>> getItemList(@RequestParam(required = false) String keyword) {
+    public ResponseEntity<List<Item>> getItemList(
+            @RequestParam(value = "keyword", required = false, defaultValue = "") String keyword
+    ) {
         return ResponseEntity.ok(itemService.findAllItems(keyword));
     }
 
     @GetMapping("/code/{productCode}")
-    public ResponseEntity<Item> getItemByProductCode(@PathVariable String productCode) {
+    public ResponseEntity<Item> getItemByProductCode(@PathVariable("productCode") String productCode) {
         try {
             return ResponseEntity.ok(itemService.findItemByProductCode(productCode));
         } catch (RuntimeException e) {

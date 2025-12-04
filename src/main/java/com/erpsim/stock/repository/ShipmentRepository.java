@@ -1,32 +1,42 @@
-// src/main/java/com/erpsim/stock/repository/ShipmentRepository.java
-
 package com.erpsim.stock.repository;
 
-import com.erpsim.stock.domain.Shipment;
 import com.erpsim.stock.dto.ShipmentStatusDTO;
+import com.erpsim.stock.entity.Shipment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
 public interface ShipmentRepository extends JpaRepository<Shipment, Long> {
 
-    // 🚨 핵심 수정: ShipmentStatusDTO를 반환하도록 JPQL 쿼리 사용
-    // DTO의 필드 순서와 타입에 맞춰 Item(i)과 Stock(st)을 조인합니다.
-    @Query("SELECT new com.erpsim.stock.dto.ShipmentStatusDTO(" +
-            "s.id, " +
-            "s.productCode, " +
-            "i.brand, " +          // 3. Item 엔티티에서 brand 가져오기
-            "s.productName, " +
-            "i.salePrice, " +      // 5. Item 엔티티의 salePrice (정가)를 DTO의 listPrice에 매핑
-            "s.shippedQuantity, " +
-            "s.sellingPrice, " +   // 7. Shipment 엔티티의 sellingPrice 사용
-            "s.customerName, " +
-            "s.shipmentDate) " +
-            "FROM Shipment s, Stock st " +
-            "JOIN st.item i " +
-            "WHERE s.stockId = st.id " +
-            "AND s.isDeleted = false " +
-            "ORDER BY s.shipmentDate DESC")
-    List<ShipmentStatusDTO> findShipmentStatusList();
+    // 🔹 기존 전체 조회 (유지하되 이제 사용 안 함)
+
+    // 🔹 검색 기반 조회 (새로 추가)
+    @Query("""
+        SELECT new com.erpsim.stock.dto.ShipmentStatusDTO(
+            s.id,
+            s.productCode,
+            i.brand,
+            s.productName,
+            st.warehouseLocation,
+            i.salePrice,
+            s.shippedQuantity,
+            s.sellingPrice,
+            s.customerName,
+            s.shipmentDate
+        )
+        FROM Shipment s
+        JOIN Stock st ON s.stockId = st.id
+        JOIN st.item i
+        WHERE s.isDeleted = false
+          AND (
+                :keyword IS NULL OR :keyword = ''
+                OR s.productCode  LIKE %:keyword%
+                OR s.productName  LIKE %:keyword%
+                OR s.customerName LIKE %:keyword%
+          )
+        ORDER BY s.shipmentDate DESC
+        """)
+    List<ShipmentStatusDTO> searchShipmentStatus(@Param("keyword") String keyword);
 }

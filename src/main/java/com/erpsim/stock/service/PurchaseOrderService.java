@@ -1,7 +1,9 @@
 package com.erpsim.stock.service;
 
-import com.erpsim.stock.domain.PurchaseOrder;
+// 역할: 발주 생성 및 발주 목록 조회 비즈니스 로직 처리
+
 import com.erpsim.stock.dto.PurchaseOrderRequestDto;
+import com.erpsim.stock.entity.PurchaseOrder;
 import com.erpsim.stock.repository.PurchaseOrderRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,23 +22,20 @@ public class PurchaseOrderService {
     }
 
     /**
-     * 새로운 주문서를 생성하고 DB에 저장합니다.
+     * 신규 발주서를 생성하고 DB에 저장합니다.
      */
     @Transactional
     public PurchaseOrder createPurchaseOrder(PurchaseOrderRequestDto requestDto) {
         PurchaseOrder newOrder = PurchaseOrder.builder()
-
-                // 🚨 핵심 수정: 품목 코드 필드 매핑 추가
+                // 기본 로직: 품목 코드 필드 매핑 추가
                 .productCode(requestDto.getProductCode())
-
                 .supplier(requestDto.getSupplier())
                 .itemName(requestDto.getItemName())
                 .quantity(requestDto.getQuantity())
-
                 .brand(requestDto.getBrand())
                 .costPrice(requestDto.getCostPrice())
-
-                .status("PENDING") // 초기 상태는 '대기 중'
+                .warehouseLocation(requestDto.getWarehouseLocation())
+                .status("PENDING") // 초기 상태는 '입고대기'
                 .orderDate(LocalDateTime.now())
                 .build();
 

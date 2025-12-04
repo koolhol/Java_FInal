@@ -1,6 +1,8 @@
 package com.erpsim.stock.controller;
 
-import com.erpsim.stock.domain.Stock;
+// 역할: 재고 등록·조회·수정·삭제 및 출하/취소 연동 API 제공
+
+import com.erpsim.stock.entity.Stock;
 import com.erpsim.stock.dto.*;
 import com.erpsim.stock.dto.ShipmentItemDto;
 import com.erpsim.stock.service.ShipmentService; // 🚨 ShipmentService 추가
@@ -40,7 +42,7 @@ public class StockController {
 
     // --- 3. 단일 재고 조회 (productCode 기준)
     @GetMapping("/code/{productCode}")
-    public ResponseEntity<List<StockResponseDto>> getStockByProductCode(@PathVariable String productCode) {
+    public ResponseEntity<List<StockResponseDto>> getStockByProductCode(@PathVariable("productCode") String productCode) {
         try {
             List<StockResponseDto> stocks = stockService.findStocksByProductCode(productCode);
             return ResponseEntity.ok(stocks);

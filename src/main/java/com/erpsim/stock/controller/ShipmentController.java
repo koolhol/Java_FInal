@@ -2,8 +2,10 @@
 
 package com.erpsim.stock.controller;
 
+// 역할: 출하(판매) 상태 조회 및 출하/취소/삭제 처리 API 제공
+
 import com.erpsim.stock.dto.ShipmentRequestDto;
-import com.erpsim.stock.dto.ShipmentStatusDTO; // 🚨 DTO Import
+import com.erpsim.stock.dto.ShipmentStatusDTO;
 import com.erpsim.stock.service.ShipmentService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.ResponseEntity;
@@ -21,10 +23,16 @@ public class ShipmentController {
         this.shipmentService = shipmentService;
     }
 
-    @GetMapping
-    // 🚨 핵심 수정: 응답 DTO를 ShipmentStatusDTO로 변경
-    public ResponseEntity<List<ShipmentStatusDTO>> getShipmentList() {
-        return ResponseEntity.ok(shipmentService.getShipmentStatusList());
+    @GetMapping("/status")
+    public ResponseEntity<List<ShipmentStatusDTO>> getShipmentStatusList(
+            @RequestParam(value = "keyword", required = false, defaultValue = "") String keyword
+    ) {
+        // 렉 방지를 위해 검색어 없으면 빈 리스트 반환
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return ResponseEntity.ok(List.of());
+        }
+
+        return ResponseEntity.ok(shipmentService.getShipmentStatusList(keyword.trim()));
     }
 
     @PostMapping
@@ -33,9 +41,9 @@ public class ShipmentController {
             shipmentService.processShipment(requestDto.getCustomerName(), requestDto.getItems());
             return ResponseEntity.ok("출하가 정상 처리되었습니다.");
         } catch (EntityNotFoundException e) {
-            return ResponseEntity.status(404).body("출하 처리 실패 (자원 없음): " + e.getMessage());
+            return ResponseEntity.status(404).body("출하 처리 실패 (원본 없음): " + e.getMessage());
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(400).body("출하 처리 실패 (유효하지 않은 요청): " + e.getMessage());
+            return ResponseEntity.status(400).body("출하 처리 실패 (유효성 검증 실패): " + e.getMessage());
         } catch (Exception e) {
             return ResponseEntity.status(500).body("출하 처리 중 오류가 발생했습니다: " + e.getMessage());
         }
