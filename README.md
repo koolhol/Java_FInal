@@ -17,6 +17,21 @@
 | [`frontfinal`](https://github.com/koolhol/Java_FInal/tree/frontfinal) (기본) | React 프론트엔드 |
 | [`backfinal`](https://github.com/koolhol/Java_FInal/tree/backfinal) | **Spring Boot 백엔드** |
 
+## 🖥️ 주요 화면
+
+| 재고 현황 | 발주·입고 관리 |
+|---|---|
+| ![재고 현황](docs/images/erp-stock.png) | ![발주 및 입고 관리](docs/images/erp-purchase-order.png) |
+| **제품 판매(출하)** | **제품 단가표** |
+| ![제품 판매](docs/images/erp-shipment.png) | ![제품 단가표](docs/images/erp-price-list.png) |
+
+<details>
+<summary>로그인 화면</summary>
+
+![로그인](docs/images/erp-login.png)
+
+</details>
+
 ## ✨ 주요 기능
 
 | 기능 | 설명 |
