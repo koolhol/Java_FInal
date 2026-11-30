@@ -93,7 +93,9 @@ src
 **Backend** (`backfinal` 브랜치)
 ```bash
 git checkout backfinal
-# src/main/resources/application.properties 에 MySQL 접속 정보 설정
+# MySQL 접속 정보는 환경변수로 전달
+export DB_USERNAME=springboot
+export DB_PASSWORD=<비밀번호>
 ./gradlew bootRun          # http://localhost:8080
 ```
 
